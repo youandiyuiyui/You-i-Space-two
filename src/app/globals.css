@@ -1,0 +1,60 @@
+/* デザインシステム（docs/reference/design を app 内へ複製したもの）。
+   読み込み順は tokens を先頭に。 */
+@import "./styles/tokens.css";
+@import "./styles/buttons.css";
+@import "./styles/forms.css";
+@import "./styles/avatar.css";
+@import "./styles/cards.css";
+@import "./styles/navigation.css";
+@import "./styles/messaging.css";
+@import "./styles/overlays.css";
+@import "./styles/auth-onboarding.css";
+@import "./styles/screens.css";
+
+/* アプリ固有の微調整 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+}
+
+/* フォーム内の汎用エラー/ヘルプ表示 */
+.field-error {
+  color: var(--blush2);
+  font-size: 0.72rem;
+  margin-top: 6px;
+}
+.form-alert {
+  background: rgba(232, 180, 184, 0.14);
+  color: var(--blush2);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.form-notice {
+  background: rgba(168, 196, 176, 0.14);
+  color: var(--sage2);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+/* 空状態 */
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--tl);
+  font-size: 0.82rem;
+  line-height: 1.9;
+}
+
+/* リンクをブロックとして扱うカード */
+.block-link {
+  display: block;
+}

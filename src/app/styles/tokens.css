@@ -1,0 +1,54 @@
+/* =========================================================================
+   You&i Space — Design Tokens & Base
+   出典: docs/reference/design.html（確定デザイン。値はこのファイルを正とする）
+   役割: カラー/影/角丸などのデザイントークン、リセット、端末フレーム、
+         スクロール領域、アイコンシステムの土台。
+   使い方: グローバルCSS（app/globals.css 等）に最初に読み込む。
+   ========================================================================= */
+
+:root{
+  /* --- Brand palette（ラベンダー基調＋セージ/ブラッシュ/ゴールド/スカイのアクセント） --- */
+  --lav:#b8afd6;  --lav2:#9d92c0;  --lav3:#7c6fa3;   /* 主役: ラベンダー（淡→濃） */
+  --sage:#a8c4b0; --sage2:#7fa589;                   /* 成功/オンライン/承認 */
+  --blush:#e8b4b8;--blush2:#c07880;                  /* いいね/警告/未読バッジ */
+  --gold:#c8b87a; --gold2:#a59056;                   /* 評価★/ポイント/認定 */
+  --sky:#9ecad8;  --sky2:#6fa9bf;                    /* 副役: スカイ（グラデ相方） */
+
+  /* --- Semantic（テキスト/背景/枠/影） --- */
+  --ink:#2a2a35;                                      /* 本文テキスト */
+  --mist:#f4f2f0;
+  --tl:#6b6b7a;                                       /* サブテキスト(text-light) */
+  --ttl:#9aa0b0;                                      /* さらに薄いテキスト(timestamp等) */
+  --bg:#f7f5f2;                                       /* 画面背景 */
+  --card:#fff;                                        /* カード背景 */
+  --border:rgba(184,175,214,.18);                     /* 標準ボーダー（ラベンダー由来） */
+  --shadow:0 4px 20px rgba(0,0,0,.04);                /* 標準影 */
+  --shadow-lg:0 12px 40px rgba(0,0,0,.08);            /* 浮き上がり影（モーダル/ログインカード） */
+}
+
+/* --- Reset --- */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Noto Sans JP',sans-serif;background:linear-gradient(140deg,#e8dff5,#ddf0e8,#fce8ea);color:var(--ink);overflow:hidden}
+
+/* --- 端末フレーム（モックアップの見た目。実装ではレスポンシブ化する。README参照） --- */
+.app-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.phone{
+  width:100%;max-width:420px;height:100%;max-height:880px;
+  background:var(--bg);position:relative;overflow:hidden;
+  box-shadow:0 24px 80px rgba(40,30,80,.18);
+  display:flex;flex-direction:column;
+}
+@media(min-width:480px){.phone{border-radius:36px;border:8px solid #1a1a25}}
+@media(max-width:479px){.phone{max-height:100%;height:100%;border-radius:0}}
+
+/* --- スクロールする画面領域（下部ナビ分の余白＋セーフエリア対応） --- */
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;display:none;animation:fadeIn .3s ease;padding-bottom:calc(120px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.screen.active{display:block}
+.screen.no-nav{padding-bottom:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:0}
+
+/* --- アイコンシステム（SVGスプライトを currentColor で着色。README「アイコン」参照） --- */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic-fill{fill:currentColor;stroke:none}

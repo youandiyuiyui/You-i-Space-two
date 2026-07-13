@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>You&i Space - 支援者×受援者マッチングプラットフォーム</title>
+<meta name="description" content="支援の無駄と空白を無くし、支援を善意で終わらせない。You&i Spaceは支援者と受援者をつなぐ相互支援プラットフォームです。">
+
+<!-- OGP -->
+<meta property="og:title" content="You&i Space - 支援者×受援者マッチングプラットフォーム">
+<meta property="og:description" content="支援の無駄と空白を無くし、支援を善意で終わらせない。信頼スコアと＆ポイントで、新しい互助の仕組みをつくる。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youandiyuiyui.github.io/youi-space/">
+<meta property="og:image" content="https://youandiyuiyui.github.io/youi-website/ogp-space.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="You&i Space">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You&i Space - 支援者×受援者マッチングプラットフォーム">
+<meta name="twitter:description" content="支援の無駄と空白を無くし、支援を善意で終わらせない。">
+<meta name="twitter:image" content="https://youandiyuiyui.github.io/youi-website/ogp-space.png">
+
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XLYLHT1ENR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XLYLHT1ENR');
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+
+<!-- Leaflet (real map) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<style>
+:root{
+  --lav:#b8afd6;--lav2:#9d92c0;--lav3:#7c6fa3;
+  --sage:#a8c4b0;--sage2:#7fa589;
+  --blush:#e8b4b8;--blush2:#c07880;
+  --gold:#c8b87a;--gold2:#a59056;
+  --sky:#9ecad8;--sky2:#6fa9bf;
+  --ink:#2a2a35;--mist:#f4f2f0;--tl:#6b6b7a;--ttl:#9aa0b0;
+  --bg:#f7f5f2;--card:#fff;--border:rgba(184,175,214,.18);
+  --shadow:0 4px 20px rgba(0,0,0,.04);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Noto Sans JP',sans-serif;background:linear-gradient(140deg,#e8dff5,#ddf0e8,#fce8ea);color:var(--ink);overflow:hidden}
+
+.app-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.phone{
+  width:100%;max-width:420px;height:100%;max-height:880px;
+  background:var(--bg);position:relative;overflow:hidden;
+  box-shadow:0 24px 80px rgba(40,30,80,.18);
+  display:flex;flex-direction:column;
+}
+@media(min-width:480px){.phone{border-radius:36px;border:8px solid #1a1a25}}
+@media(max-width:479px){.phone{max-height:100%;height:100%;border-radius:0}}
+
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;display:none;animation:fadeIn .3s ease;padding-bottom:calc(120px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.screen.active{display:block}
+.screen.no-nav{padding-bottom:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:0}
+
+/* Icon system */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic-fill{fill:currentColor;stroke:none}
+
+/* Buttons */
+.btn-primary{width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--lav),var(--sky));color:#fff;font-family:inherit;font-size:.92rem;font-weight:500;letter-spacing:.05em;box-shadow:0 6px 20px rgba(184,175,214,.4);transition:all .2s}
+.btn-primary:active{transform:translateY(1px);box-shadow:0 3px 12px rgba(184,175,214,.35)}
+.btn-secondary{width:100%;padding:14px;border-radius:12px;background:transparent;border:1px solid rgba(184,175,214,.4);color:var(--lav2);font-family:inherit;font-size:.88rem;cursor:pointer;font-weight:500}
+.btn-link{background:none;border:none;color:var(--lav2);font-size:.78rem;cursor:pointer;text-decoration:underline}
+
+/* Login */
+.login-screen{background:linear-gradient(160deg,#e8dff5 0%,#ddf0e8 50%,#fce8ea 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;text-align:center;height:100%;position:relative}
+.login-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lorb{position:absolute;border-radius:50%;opacity:.4;filter:blur(30px)}
+.lorb1{width:240px;height:240px;background:var(--lav);top:-60px;left:-40px;animation:fl 10s ease-in-out infinite}
+.lorb2{width:180px;height:180px;background:var(--blush);bottom:80px;right:-40px;animation:fl 12s ease-in-out infinite 2s}
+.lorb3{width:140px;height:140px;background:var(--sky);top:40%;left:55%;animation:fl 8s ease-in-out infinite 4s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.login-inner{position:relative;z-index:1;width:100%;max-width:340px}
+.login-logo{margin:0 auto 16px;width:64px;height:64px;display:block}
+.login-brand{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;background:linear-gradient(135deg,var(--lav),var(--blush),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;line-height:1}
+.login-tag{font-family:'Noto Serif JP',serif;font-size:.74rem;letter-spacing:.3em;color:var(--tl);margin-bottom:32px}
+.login-card{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:28px;box-shadow:var(--shadow-lg)}
+.login-h{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:500;color:var(--ink);margin-bottom:6px}
+.login-sub{font-size:.76rem;color:var(--tl);margin-bottom:22px;line-height:1.8}
+.input-group{margin-bottom:14px;text-align:left}
+.input-label{display:block;font-size:.7rem;letter-spacing:.05em;color:var(--tl);margin-bottom:7px}
+.input{width:100%;padding:13px 15px;border:1px solid rgba(184,175,214,.3);border-radius:12px;background:rgba(255,255,255,.8);font-family:inherit;font-size:.88rem;color:var(--ink);transition:all .2s}
+.input:focus{outline:none;border-color:var(--lav);background:#fff;box-shadow:0 0 0 3px rgba(184,175,214,.15)}
+.login-divider{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:.7rem;color:var(--ttl)}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:rgba(184,175,214,.2)}
+
+/* Onboarding */
+.onb-screen{padding:32px 24px 24px;background:var(--bg);min-height:100%}
+.onb-back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--tl);font-size:.85rem;cursor:pointer;padding:4px 0;margin-bottom:20px;font-family:inherit}
+.onb-back .ic{font-size:1.1em}
+.onb-step{font-size:.66rem;letter-spacing:.25em;color:var(--lav);margin-bottom:6px;font-weight:500}
+.onb-h{font-family:'Noto Serif JP',serif;font-size:1.35rem;font-weight:500;line-height:1.6;margin-bottom:8px}
+.onb-sub{font-size:.8rem;color:var(--tl);line-height:2;margin-bottom:28px}
+.role-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.role-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:18px;cursor:pointer;transition:all .25s;display:flex;gap:14px;align-items:center}
+.role-card.selected,.role-card:hover{border-color:var(--lav);background:rgba(184,175,214,.05)}
+.role-illust{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--lav2)}
+.role-title{font-family:'Noto Serif JP',serif;font-size:.98rem;font-weight:500;margin-bottom:4px}
+.role-desc{font-size:.76rem;color:var(--tl);line-height:1.7}
+.verify-card{background:var(--card);border:2px dashed rgba(184,175,214,.4);border-radius:18px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;text-align:left}
+.verify-card:hover{border-color:var(--lav);background:rgba(184,175,214,.04)}
+.verify-card.done{border-style:solid;border-color:var(--sage);background:rgba(168,196,176,.08)}
+.verify-illust{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2);flex-shrink:0}
+.verify-card.done .verify-illust{background:linear-gradient(135deg,rgba(168,196,176,.25),rgba(158,202,216,.18));color:var(--sage2)}
+.verify-body{flex:1}
+.verify-title{font-family:'Noto Serif JP',serif;font-size:.92rem;margin-bottom:3px}
+.verify-sub{font-size:.74rem;color:var(--tl);line-height:1.7}
+
+/* Header */
+.app-header{background:rgba(247,245,242,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,175,214,.12);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.app-h-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);display:flex;align-items:center;gap:8px}
+.app-h-logo .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--sky))}
+.app-h-back{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:1rem;font-family:'Noto Serif JP',serif;font-weight:500;cursor:pointer}
+.app-h-back .ic{font-size:1.2em;color:var(--tl)}
+.app-h-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid rgba(184,175,214,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--ink);position:relative}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn .badge{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--blush);border:1.5px solid #f7f5f2}
+
+/* Avatar */
+.avatar{border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--sky));display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;color:#fff;font-weight:500;position:relative;flex-shrink:0}
+.avatar.sm{width:34px;height:34px;font-size:.85rem}
+.avatar.md{width:46px;height:46px;font-size:1.05rem}
+.avatar.lg{width:64px;height:64px;font-size:1.5rem}
+.avatar.xl{width:84px;height:84px;font-size:2rem;border:3px solid #fff;box-shadow:0 8px 24px rgba(184,175,214,.3)}
+.avatar.green{background:linear-gradient(135deg,var(--sage),var(--gold))}
+.avatar.pink{background:linear-gradient(135deg,var(--blush),var(--lav))}
+.avatar.sky{background:linear-gradient(135deg,var(--sky),var(--lav2))}
+.avatar.gray{background:linear-gradient(135deg,#a0a8c0,#7a82a0)}
+.avatar .v{position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:var(--sage2);border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff}
+.avatar.lg .v,.avatar.xl .v{width:24px;height:24px;border-width:2.5px}
+.avatar.sm .v{width:14px;height:14px;border-width:1.5px}
+
+/* Home */
+.home-screen{padding:0}
+.greeting{padding:18px 18px 0}
+.greet-time{font-size:.72rem;color:var(--tl);letter-spacing:.06em;margin-bottom:3px}
+.greet-name{font-family:'Noto Serif JP',serif;font-size:1.15rem;font-weight:500;color:var(--ink)}
+.score-card{margin:16px 18px;border-radius:22px;background:linear-gradient(135deg,#3a3258 0%,#5e5482 50%,#8273b0 100%);color:#fff;padding:22px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(58,50,88,.25)}
+.score-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(232,180,184,.3),transparent 70%);border-radius:50%}
+.score-card::after{content:'';position:absolute;bottom:-30px;left:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(158,202,216,.2),transparent 70%);border-radius:50%}
+.score-row{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.score-label{font-size:.66rem;letter-spacing:.18em;opacity:.7;margin-bottom:3px;font-weight:500}
+.score-num{font-family:'Cormorant Garamond',serif;font-size:2.7rem;font-weight:300;line-height:1}
+.score-delta{font-size:.7rem;opacity:.85;margin-left:6px;color:#c8e8d4;font-family:'Noto Sans JP',sans-serif}
+.score-right{text-align:right}
+.score-bar{margin-top:16px;height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;position:relative;z-index:1}
+.score-fill{height:100%;width:78%;background:linear-gradient(to right,#c8b87a,#e8b4b8,#9ecad8);border-radius:3px}
+.score-tags{display:flex;gap:6px;margin-top:12px;position:relative;z-index:1;flex-wrap:wrap}
+.score-tag{font-size:.66rem;padding:4px 9px;background:rgba(255,255,255,.15);border-radius:20px;backdrop-filter:blur(10px);display:flex;align-items:center;gap:4px}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px}
+.qa{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.qa:active{transform:scale(.96)}
+.qa-illust{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;margin:0 auto 6px;color:var(--lav2);font-size:.95rem}
+.qa-label{font-size:.66rem;color:var(--tl)}
+
+.sec-block{padding:22px 18px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec-h-title{font-family:'Noto Serif JP',serif;font-size:.96rem;font-weight:500;color:var(--ink)}
+.sec-h-more{font-size:.72rem;color:var(--lav2);cursor:pointer;display:flex;align-items:center;gap:2px}
+
+.match-list{display:flex;flex-direction:column;gap:9px}
+.match-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;display:flex;gap:11px;align-items:center;cursor:pointer;transition:all .2s}
+.match-card:active{transform:scale(.99);box-shadow:var(--shadow)}
+.mc-body{flex:1;min-width:0}
+.mc-row1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;gap:8px}
+.mc-name{font-size:.9rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-dist{font-size:.7rem;color:var(--tl);display:flex;align-items:center;gap:3px;flex-shrink:0}
+.mc-desc{font-size:.77rem;color:var(--tl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px}
+.mc-meta{display:flex;gap:6px;align-items:center}
+.mc-stars{font-size:.7rem;color:var(--gold2);display:flex;align-items:center;gap:2px}
+.mc-cat{font-size:.64rem;padding:2px 9px;border-radius:10px;letter-spacing:.04em;font-weight:500}
+.cat-elder{background:rgba(184,175,214,.18);color:var(--lav3)}
+.cat-parent{background:rgba(232,180,184,.18);color:var(--blush2)}
+.cat-young{background:rgba(168,196,176,.18);color:var(--sage2)}
+.cat-emerg{background:rgba(200,184,122,.24);color:var(--gold2)}
+
+.feed-item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;margin-bottom:9px}
+.feed-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.feed-dot{width:8px;height:8px;border-radius:50%;background:var(--sage2);flex-shrink:0}
+.feed-time{font-size:.7rem;color:var(--ttl);margin-left:auto;flex-shrink:0}
+.feed-text{font-size:.82rem;color:var(--ink);line-height:1.7}
+.feed-text b{color:var(--lav3);font-weight:500}
+.feed-point{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 10px;border-radius:14px;background:rgba(200,184,122,.14);color:var(--gold2);font-size:.7rem;font-weight:500}
+.feed-point.minus{background:rgba(232,180,184,.14);color:var(--blush2)}
+
+/* Main page (Providers list + Receiver Map combined) */
+.main-hero{
+  padding:18px 18px 14px;
+  background:linear-gradient(135deg,rgba(184,175,214,.18) 0%,rgba(232,180,184,.14) 50%,rgba(200,184,122,.12) 100%);
+  position:relative;overflow:hidden;
+}
+.main-hero::before{
+  content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;
+  background:radial-gradient(circle,rgba(184,175,214,.3),transparent 70%);border-radius:50%;
+}
+.main-hero::after{
+  content:'';position:absolute;bottom:-40px;left:-30px;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(158,202,216,.25),transparent 70%);border-radius:50%;
+}
+.main-hero-row{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.main-hero-greet{font-size:.74rem;color:var(--lav3);letter-spacing:.06em;margin-bottom:3px;font-weight:500}
+.main-hero-name{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:500;color:var(--ink);margin-bottom:8px}
+.main-hero-stats{display:flex;gap:12px;margin-top:6px}
+.mh-stat{font-size:.7rem;color:var(--tl);display:flex;align-items:center;gap:4px}
+.mh-stat b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--lav3);line-height:1}
+.mh-stat .ic{color:var(--lav2);font-size:.85rem}
+
+.main-tabs{
+  display:flex;gap:6px;padding:14px 18px 12px;background:var(--bg);
+  position:sticky;top:0;z-index:40;
+  border-bottom:1px solid rgba(184,175,214,.1);
+}
+.main-tab{
+  flex:1;padding:11px 14px;border-radius:14px;border:1px solid var(--border);
+  background:var(--card);color:var(--tl);font-family:inherit;font-size:.84rem;
+  font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:all .25s;
+}
+.main-tab.on{
+  background:linear-gradient(135deg,var(--lav),var(--sky));
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 14px rgba(184,175,214,.35);
+}
+.main-tab .ic{font-size:1.05rem}
+.main-panel{padding-top:0}
+.main-panel#main-panel-map{padding-top:0}
+
+/* Providers list */
+.prov-screen{padding:14px 0 0}
+.prov-search{margin:0 18px 12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.prov-search input{flex:1;border:none;outline:none;font-size:.85rem;background:none;font-family:inherit}
+.prov-search .ic{color:var(--tl)}
+.prov-filters{padding:0 18px 6px}
+.filter-section{margin-bottom:10px}
+.filter-section-label{font-size:.66rem;letter-spacing:.15em;color:var(--tl);font-weight:500;margin-bottom:6px;text-transform:uppercase}
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filter-row::-webkit-scrollbar{display:none}
+.prov-meta{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 12px;border-bottom:1px solid rgba(184,175,214,.1);font-size:.76rem;color:var(--tl)}
+.prov-meta b{color:var(--ink);font-weight:600}
+.prov-sort{display:flex;align-items:center;gap:4px;color:var(--lav3);cursor:pointer;font-weight:500}
+.prov-group-h{display:flex;align-items:center;gap:8px;padding:14px 18px 8px;font-size:.7rem;letter-spacing:.1em;color:var(--tl);font-weight:500;text-transform:uppercase}
+.prov-group-h .prov-count{padding:1px 7px;background:rgba(184,175,214,.15);color:var(--lav3);border-radius:10px;font-size:.66rem;font-weight:600;letter-spacing:0}
+.online-dot-h{width:8px;height:8px;border-radius:50%;background:var(--sage2);box-shadow:0 0 0 3px rgba(168,196,176,.25);animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(168,196,176,.25)}50%{box-shadow:0 0 0 5px rgba(168,196,176,.4)}}
+.prov-list{padding:0 18px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.prov-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:all .2s}
+.prov-card:active{transform:scale(.99);box-shadow:var(--shadow)}
+.prov-card.featured{border-color:rgba(184,175,214,.35);background:linear-gradient(135deg,rgba(184,175,214,.04),rgba(158,202,216,.04))}
+.avatar .online-dot{position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;border-radius:50%;background:var(--sage2);border:2.5px solid #fff;box-shadow:0 0 0 1px rgba(168,196,176,.2)}
+.avatar.md .online-dot{width:14px;height:14px}
+.avatar .online-dot.yellow{background:#e8c87a}
+.avatar .online-dot.offline{background:#c0c4cc}
+.prov-body{flex:1;min-width:0}
+.prov-row1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+.prov-name{font-size:.95rem;font-weight:500;display:flex;align-items:center;gap:6px}
+.prov-name .name-active{font-size:.62rem;color:var(--sage2);background:rgba(168,196,176,.15);padding:1px 7px;border-radius:10px;letter-spacing:.04em;font-weight:500}
+.prov-trust{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--lav3);display:flex;align-items:center;gap:3px;flex-shrink:0}
+.prov-trust small{font-size:.6rem;color:var(--tl);font-family:'Noto Sans JP',sans-serif;letter-spacing:.05em}
+.prov-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.prov-tag{padding:2px 9px;border-radius:10px;font-size:.66rem;background:rgba(184,175,214,.12);color:var(--lav3);font-weight:500}
+.prov-tag.elder{background:rgba(184,175,214,.18);color:var(--lav3)}
+.prov-tag.parent{background:rgba(232,180,184,.18);color:var(--blush2)}
+.prov-tag.young{background:rgba(168,196,176,.18);color:var(--sage2)}
+.prov-tag.skill{background:rgba(158,202,216,.15);color:var(--sky2)}
+.prov-stats{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--tl)}
+.prov-rating{display:flex;align-items:center;gap:3px;color:var(--gold2)}
+.prov-rating small{color:var(--tl)}
+.prov-loc{display:flex;align-items:center;gap:3px}
+.prov-loc .ic{font-size:.85em;color:var(--tl)}
+.prov-time{margin-left:auto;color:var(--ttl);font-size:.7rem}
+
+/* Map */
+.map-screen{padding:0;background:var(--bg)}
+.map-container{position:relative;height:55vh;min-height:340px;overflow:hidden}
+#leaflet-map{width:100%;height:100%;background:#e8eef0}
+.leaflet-container{font-family:'Noto Sans JP',sans-serif!important}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.85)!important}
+.map-search{position:absolute;top:14px;left:14px;right:14px;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-radius:14px;padding:11px 14px;box-shadow:0 4px 16px rgba(0,0,0,.1);display:flex;align-items:center;gap:10px}
+.map-search input{flex:1;background:none;border:none;outline:none;font-size:.85rem;color:var(--ink);font-family:inherit}
+.map-search .ic{color:var(--tl)}
+.map-filter{position:absolute;top:68px;left:14px;right:14px;display:flex;gap:6px;z-index:500;overflow-x:auto;scrollbar-width:none}
+.map-filter::-webkit-scrollbar{display:none}
+.filter-chip{padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.94);font-size:.72rem;color:var(--ink);cursor:pointer;white-space:nowrap;border:1px solid rgba(184,175,214,.18);font-family:inherit}
+.filter-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.user-marker{width:42px;height:42px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;color:#fff;font-size:.95rem;font-weight:500;background:linear-gradient(135deg,var(--lav),var(--sky))}
+.user-marker.green{background:linear-gradient(135deg,var(--sage),var(--gold))}
+.user-marker.pink{background:linear-gradient(135deg,var(--blush),var(--lav))}
+.user-marker.sky{background:linear-gradient(135deg,var(--sky),var(--lav2))}
+.me-marker{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--sky));border:3px solid #fff;box-shadow:0 0 0 4px rgba(184,175,214,.35),0 4px 12px rgba(0,0,0,.2)}
+.map-list{padding:16px 18px 24px;background:var(--bg)}
+.map-list-h{font-size:.76rem;color:var(--tl);margin-bottom:12px;letter-spacing:.04em}
+.map-list-h b{color:var(--ink);font-weight:600}
+
+/* Post */
+.post-screen{padding:20px 18px}
+.post-toggle{display:flex;background:rgba(184,175,214,.1);border-radius:14px;padding:4px;margin-bottom:24px}
+.pt-btn{flex:1;padding:11px 8px;border:none;background:transparent;border-radius:10px;font-family:inherit;font-size:.83rem;color:var(--tl);cursor:pointer;font-weight:500;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pt-btn.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.post-field{margin-bottom:18px}
+.post-label{font-size:.78rem;color:var(--ink);margin-bottom:8px;display:block;font-weight:500}
+.post-input,.post-textarea{width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-family:inherit;font-size:.86rem;color:var(--ink);resize:none}
+.post-input:focus,.post-textarea:focus{outline:none;border-color:var(--lav)}
+.post-textarea{min-height:90px;line-height:1.8}
+.cat-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cat-pick-3{grid-template-columns:repeat(3,1fr);gap:8px}
+.cat-pick-3 .cat-opt{padding:13px 6px;font-size:.74rem;gap:5px}
+.cat-pick-3 .cat-illust{width:22px;height:22px}
+.cat-opt{padding:14px 10px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-size:.82rem;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cat-opt.on{border-color:var(--lav);background:rgba(184,175,214,.06);color:var(--lav3);font-weight:500}
+.cat-illust{width:24px;height:24px;color:var(--lav2)}
+.cat-opt.on .cat-illust{color:var(--lav3)}
+.photo-upload{border:2px dashed rgba(184,175,214,.4);border-radius:12px;padding:24px;text-align:center;background:var(--card);cursor:pointer}
+.photo-upload:hover{border-color:var(--lav);background:rgba(184,175,214,.04)}
+.photo-upload .ic{font-size:1.6rem;color:var(--lav2);margin-bottom:6px}
+.photo-upload-text{font-size:.78rem;color:var(--tl);line-height:1.7}
+.photo-upload-text small{opacity:.7;font-size:.72rem}
+
+/* Messages */
+.msg-screen{padding:18px 18px 0}
+.msg-search{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.msg-search input{flex:1;border:none;outline:none;font-size:.85rem;background:none;font-family:inherit}
+.msg-search .ic{color:var(--tl)}
+.msg-list{display:flex;flex-direction:column}
+.msg-item{display:flex;gap:12px;padding:12px 4px;cursor:pointer;border-bottom:1px solid rgba(184,175,214,.08)}
+.msg-item:active{background:rgba(184,175,214,.04)}
+.msg-row1{display:flex;justify-content:space-between;margin-bottom:2px}
+.msg-name{font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:6px}
+.msg-time{font-size:.7rem;color:var(--ttl)}
+.msg-preview{font-size:.78rem;color:var(--tl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-unread{background:var(--blush);color:#fff;font-size:.66rem;font-weight:600;padding:1px 7px;border-radius:10px}
+
+/* Chat */
+.chat-screen{padding:0;flex-direction:column;height:100%}
+.chat-screen.active{display:flex}
+.chat-thread{flex:1;overflow-y:auto;padding:16px;background:linear-gradient(180deg,#f7f5f2,#ede8f3)}
+.chat-meta{text-align:center;font-size:.7rem;color:var(--ttl);padding:8px 0 14px;letter-spacing:.04em}
+.bubble-wrap{display:flex;gap:8px;margin-bottom:10px;max-width:80%}
+.bubble-wrap.me{margin-left:auto;flex-direction:row-reverse}
+.bubble{padding:10px 14px;border-radius:18px;font-size:.84rem;line-height:1.6;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.bubble-wrap.me .bubble{background:linear-gradient(135deg,var(--lav),var(--sky));color:#fff;border-bottom-right-radius:6px}
+.bubble-wrap:not(.me) .bubble{border-bottom-left-radius:6px}
+.bubble-time{font-size:.65rem;color:var(--ttl);margin-top:3px;padding:0 4px}
+.bubble-wrap.me .bubble-time{text-align:right}
+.chat-input{background:#fff;border-top:1px solid rgba(184,175,214,.12);padding:10px 14px;display:flex;gap:8px;align-items:center}
+.chat-input-field{flex:1;padding:10px 14px;border-radius:22px;background:var(--bg);border:1px solid var(--border);font-family:inherit;font-size:.86rem;outline:none}
+.chat-send{width:38px;height:38px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--lav),var(--sky));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(184,175,214,.35)}
+
+/* Notif */
+.notif-list{padding:18px}
+.notif-group-h{font-size:.7rem;letter-spacing:.15em;color:var(--tl);margin:14px 0 10px;font-weight:500;text-transform:uppercase}
+.notif-group-h:first-child{margin-top:0}
+.notif-item{display:flex;gap:12px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.notif-item.unread{background:rgba(184,175,214,.06);border-color:rgba(184,175,214,.25)}
+.notif-illust{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2);flex-shrink:0}
+.notif-illust.gold{background:linear-gradient(135deg,rgba(200,184,122,.25),rgba(252,238,168,.4));color:var(--gold2)}
+.notif-illust.sage{background:linear-gradient(135deg,rgba(168,196,176,.25),rgba(200,232,212,.3));color:var(--sage2)}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:.86rem;font-weight:500;margin-bottom:2px}
+.notif-desc{font-size:.76rem;color:var(--tl);line-height:1.7}
+.notif-time{font-size:.68rem;color:var(--ttl);margin-top:4px}
+
+/* Profile */
+.profile-screen{padding:0}
+.profile-hero{padding:32px 20px 22px;text-align:center;background:linear-gradient(160deg,#ede8f5,#e0ead8,#fce8ea)}
+.prof-name{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:500;margin-top:12px;margin-bottom:4px}
+.prof-bio{font-size:.78rem;color:var(--tl);margin-bottom:14px}
+.prof-roles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prof-role{padding:4px 12px;border-radius:14px;font-size:.7rem;background:rgba(255,255,255,.6);border:1px solid rgba(184,175,214,.25);color:var(--ink);letter-spacing:.03em}
+.stats-row{display:flex;padding:14px 18px;gap:8px}
+.stat-card{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ink);line-height:1}
+.stat-num .pt{font-size:.85rem;color:var(--gold2);margin-left:2px}
+.stat-label{font-size:.62rem;color:var(--tl);letter-spacing:.06em;margin-top:6px}
+.score-detail{margin:0 18px 14px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.sd-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sd-title{font-size:.86rem;font-weight:500}
+.sd-value{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--lav2)}
+.sd-bars{display:flex;flex-direction:column;gap:9px}
+.sd-bar-row{display:grid;grid-template-columns:80px 1fr 36px;align-items:center;gap:10px;font-size:.75rem}
+.sd-bar-lbl{color:var(--tl)}
+.sd-bar-track{height:5px;background:rgba(184,175,214,.15);border-radius:3px;overflow:hidden}
+.sd-bar-fill{height:100%;background:linear-gradient(to right,var(--lav),var(--sky));border-radius:3px}
+.sd-bar-val{color:var(--ink);font-weight:500;text-align:right}
+.cert-list{padding:0 18px;display:flex;flex-direction:column;gap:8px}
+.cert{display:flex;gap:11px;align-items:center;padding:13px;background:var(--card);border:1px solid var(--border);border-radius:14px;cursor:pointer}
+.cert:active{transform:scale(.99)}
+.cert-illust{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#fceea8,#e8d168);display:flex;align-items:center;justify-content:center;color:#a08840;flex-shrink:0}
+.cert-illust.sky{background:linear-gradient(135deg,#cfe2ec,#9ecad8);color:#3a7090}
+.cert-illust.lav{background:linear-gradient(135deg,#e8d7f0,#c8b0d8);color:#6b4d8c}
+.cert-body{flex:1}
+.cert-title{font-size:.84rem;font-weight:500;margin-bottom:2px}
+.cert-meta{font-size:.7rem;color:var(--tl)}
+.cert-action{font-size:.72rem;color:var(--lav2);display:flex;align-items:center;gap:2px}
+
+/* Rewards */
+.rewards-screen{padding:18px}
+.rew-balance{margin-bottom:20px;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,#fceea8,#e8c87a,#d9a55c);color:#5c4520;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(200,168,90,.25)}
+.rew-balance::after{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%);border-radius:50%}
+.rew-balance-lbl{font-size:.66rem;letter-spacing:.18em;font-weight:500;opacity:.75}
+.rew-balance-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1;margin-top:2px;font-weight:400}
+.rew-balance-sub{font-size:.74rem;opacity:.7;margin-top:8px;position:relative;z-index:1}
+.rew-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.rew-tabs::-webkit-scrollbar{display:none}
+.rew-tab{padding:6px 14px;border-radius:20px;background:#fff;border:1px solid var(--border);font-size:.74rem;cursor:pointer;font-family:inherit;color:var(--tl);white-space:nowrap}
+.rew-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rew-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rew-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;cursor:pointer;transition:all .2s}
+.rew-card:active{transform:scale(.98)}
+.rew-img{width:100%;aspect-ratio:1.4/1;border-radius:10px;margin-bottom:10px;background:linear-gradient(135deg,#fce8ea,#e8d7f0);display:flex;align-items:center;justify-content:center;color:var(--lav2)}
+.rew-img.green{background:linear-gradient(135deg,#dde9d8,#c8dec6);color:var(--sage2)}
+.rew-img.sky{background:linear-gradient(135deg,#d3e7f0,#a8c8d8);color:var(--sky2)}
+.rew-img.gold{background:linear-gradient(135deg,#fceea8,#e8d168);color:#a08840}
+.rew-cat{font-size:.62rem;color:var(--tl);letter-spacing:.04em;margin-bottom:3px}
+.rew-name{font-size:.82rem;font-weight:500;margin-bottom:6px;line-height:1.4}
+.rew-price{display:flex;align-items:baseline;gap:4px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold2)}
+.rew-price small{font-size:.65rem;font-family:'Noto Sans JP',sans-serif;color:var(--tl);margin-left:2px}
+
+/* Community */
+.comm-screen{padding:18px}
+.comm-banner{border-radius:16px;padding:20px;margin-bottom:18px;background:linear-gradient(135deg,rgba(184,175,214,.15),rgba(158,202,216,.15));border:1px solid rgba(184,175,214,.2)}
+.comm-banner-h{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:500;margin-bottom:6px}
+.comm-banner-sub{font-size:.78rem;color:var(--tl);line-height:1.8}
+.comm-post{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
+.comm-post-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cp-meta{flex:1}
+.cp-name{font-size:.86rem;font-weight:500}
+.cp-time{font-size:.7rem;color:var(--ttl)}
+.cp-text{font-size:.83rem;color:var(--ink);line-height:1.8;margin-bottom:10px}
+.cp-actions{display:flex;gap:14px;align-items:center;font-size:.72rem;color:var(--tl)}
+.cp-action{display:flex;align-items:center;gap:4px;cursor:pointer}
+.cp-action:hover{color:var(--lav2)}
+.cp-action.liked{color:#c07880}
+.cp-action.liked .ic{fill:#e8b4b8;stroke:#c07880}
+
+/* Settings */
+.set-screen{padding:18px}
+.set-section-h{font-size:.7rem;letter-spacing:.15em;color:var(--tl);text-transform:uppercase;margin:14px 0 8px;font-weight:500;padding:0 4px}
+.set-section-h:first-child{margin-top:0}
+.set-section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:6px;overflow:hidden}
+.set-item{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid rgba(184,175,214,.1);cursor:pointer}
+.set-item:last-child{border-bottom:none}
+.set-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2);flex-shrink:0}
+.set-label{flex:1;font-size:.86rem}
+.set-arrow{color:var(--ttl)}
+.set-toggle{width:42px;height:24px;border-radius:14px;background:#dadada;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.set-toggle.on{background:linear-gradient(135deg,var(--lav),var(--sky))}
+.set-toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.set-toggle.on::after{transform:translateX(18px)}
+
+/* User profile */
+.uprof-hero{padding:24px 18px;background:linear-gradient(160deg,#ede8f5,#fce8ea);text-align:center}
+.uprof-section{padding:14px 18px;background:var(--card);margin:0 18px 10px;border-radius:14px;border:1px solid var(--border)}
+.uprof-section h4{font-size:.78rem;color:var(--tl);margin-bottom:8px;font-weight:500;letter-spacing:.04em}
+.uprof-section p{font-size:.83rem;line-height:1.9;color:var(--ink)}
+.uprof-skills{display:flex;flex-wrap:wrap;gap:6px}
+.uprof-skill{padding:4px 10px;background:rgba(184,175,214,.12);color:var(--lav3);border-radius:14px;font-size:.72rem}
+.uprof-review{padding:12px 0;border-bottom:1px solid rgba(184,175,214,.1)}
+.uprof-review:last-child{border:none;padding-bottom:0}
+.uprof-review-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.uprof-rev-name{font-size:.78rem;font-weight:500}
+.uprof-rev-stars{color:var(--gold2);font-size:.72rem;display:flex;gap:1px}
+.uprof-rev-text{font-size:.78rem;color:var(--tl);line-height:1.8}
+
+/* Bottom nav */
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(24px);border-top:1px solid rgba(184,175,214,.12);display:flex;padding:6px 8px calc(10px + env(safe-area-inset-bottom));justify-content:space-around;align-items:center;z-index:60}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:8px 6px;color:var(--ttl);font-family:inherit;font-size:.62rem;letter-spacing:.02em;flex:1;transition:color .2s}
+.nav-item.active{color:var(--lav3)}
+.ni-icon{font-size:1.3rem;transition:transform .2s}
+.nav-item.active .ni-icon{transform:translateY(-1px)}
+.nav-fab{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--sky));border:none;cursor:pointer;color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(184,175,214,.45);margin-top:-22px}
+.nav-fab:active{transform:scale(.95)}
+
+/* Modal */
+.modal{position:absolute;inset:0;background:rgba(40,30,60,.4);display:none;align-items:flex-end;z-index:1000;animation:modalFade .25s ease}
+.modal.show{display:flex}
+@keyframes modalFade{from{background:rgba(40,30,60,0)}}
+.modal-sheet{width:100%;background:#fff;border-radius:24px 24px 0 0;padding:22px 18px 28px;max-height:82%;overflow-y:auto;animation:modalSlide .3s ease}
+@keyframes modalSlide{from{transform:translateY(100%)}}
+.modal-handle{width:40px;height:4px;background:rgba(184,175,214,.4);border-radius:2px;margin:0 auto 14px}
+.modal-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.modal-title{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:500}
+.modal-meta{font-size:.72rem;color:var(--tl)}
+.modal-content{font-size:.85rem;color:var(--ink);line-height:1.9;margin-bottom:16px}
+.modal-tags{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn-primary,.modal-actions .btn-secondary{flex:1;margin:0}
+.modal-close{background:none;border:none;color:var(--tl);cursor:pointer;padding:4px;display:flex;align-items:center}
+
+.cert-detail{border-radius:14px;padding:24px 20px;text-align:center;background:linear-gradient(140deg,#fceea8,#e8c87a);color:#5c4520;margin-bottom:16px}
+.cert-detail.sky{background:linear-gradient(140deg,#cfe2ec,#9ecad8);color:#2c4a5c}
+.cert-detail.lav{background:linear-gradient(140deg,#e8d7f0,#c8b0d8);color:#4a3068}
+.cert-detail-illust{width:42px;height:42px;margin:0 auto 10px;color:inherit}
+.cert-detail-name{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:500;margin-bottom:4px}
+.cert-detail-id{font-family:'Cormorant Garamond',serif;font-size:.78rem;letter-spacing:.1em;opacity:.7}
+.cert-info{font-size:.82rem;color:var(--ink);line-height:2;margin-bottom:14px}
+.cert-info div{display:flex;gap:14px;padding:6px 0}
+.cert-info b{color:var(--tl);font-weight:500;min-width:60px;font-size:.75rem;display:inline-flex;align-items:center}
+
+/* Toast */
+.toast{position:absolute;bottom:90px;left:20px;right:20px;background:rgba(40,42,53,.94);backdrop-filter:blur(20px);color:#fff;padding:11px 18px;border-radius:12px;font-size:.82rem;text-align:center;z-index:300;opacity:0;pointer-events:none;transition:all .3s}
+.toast.show{opacity:1;transform:translateY(-6px)}
+</style>
+</head>
+<body>
+
+<!-- SVG Icon Sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12c0 4.4-4 8-9 8-1.4 0-2.7-.3-3.9-.8L3 21l1.3-3.6C3.5 16.1 3 14.1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></symbol>
+<symbol id="i-chevron-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-medical" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v6M9 14h6"/></symbol>
+<symbol id="i-shopping" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17l-2-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2l-2 5M5 17v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2M16 17v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2"/><circle cx="7" cy="14" r="1" fill="currentColor"/><circle cx="17" cy="14" r="1" fill="currentColor"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16l-2-2zM10 21h4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-chevron-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 7L12 17.8 5.7 21.2l1.2-7-5-4.9 7-1L12 2z"/></symbol>
+<symbol id="i-location" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-id-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M14 10h4M14 13h3M5.6 17c.4-1.5 1.7-2.5 3.4-2.5s3 1 3.4 2.5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M4 22h16M10 14.7V17h4v-2.3M18 2H6v6a6 6 0 1 0 12 0z"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M9 12l-2-9 5 3 5-3-2 9"/><path d="M12 12v6M10 15h4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.8L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+<symbol id="il-provider" viewBox="0 0 48 48"><circle cx="16" cy="18" r="5"/><circle cx="32" cy="18" r="5"/><path d="M8 36c0-4 4-7 8-7s8 3 8 7M24 36c0-4 4-7 8-7s8 3 8 7"/><path d="M21 22l3 4 3-4"/></symbol>
+<symbol id="il-receiver" viewBox="0 0 48 48"><circle cx="24" cy="16" r="5"/><path d="M14 38c0-5 4-10 10-10s10 5 10 10M16 12l3-3M32 12l-3-3M24 8v-3"/></symbol>
+<symbol id="il-org" viewBox="0 0 48 48"><path d="M8 40h32M12 40V18l12-8 12 8v22M18 40v-8h12v8M16 24h2M22 24h2M28 24h2M16 28h2M22 28h2M28 28h2"/></symbol>
+<symbol id="il-elder" viewBox="0 0 24 24"><circle cx="16" cy="6" r="2"/><path d="M14 21v-7l-3-2M16 9l-2 5M19 21l-3-7M11 21l-2-5M5 11l2-4M3 19l3 0 0-7"/></symbol>
+<symbol id="il-parent" viewBox="0 0 24 24"><circle cx="9" cy="5" r="2"/><circle cx="17" cy="9" r="1.5"/><path d="M9 8v13M6 13l3-3 3 3M15 21v-7l3-2"/></symbol>
+<symbol id="il-young" viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><path d="M9 9v8l-3 5M9 17l3 4M5 14l-2-1M17 4l4 1-1 4-4-1zM18 8l-2 6"/></symbol>
+<symbol id="il-emerg" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8L20 10h-8l1-8z"/></symbol>
+<symbol id="logo-mark" viewBox="0 0 64 64"><defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#b8afd6"/><stop offset="100%" stop-color="#e8b4b8"/></linearGradient><linearGradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#9ecad8"/><stop offset="100%" stop-color="#c8b87a"/></linearGradient></defs><circle cx="22" cy="32" r="14" fill="none" stroke="url(#g1)" stroke-width="2.5"/><circle cx="42" cy="32" r="14" fill="none" stroke="url(#g2)" stroke-width="2.5"/></symbol>
+</defs></svg>
+
+<div class="app-wrap">
+<div class="phone">
+
+<!-- LOGIN -->
+<div class="screen active no-nav" id="screen-login">
+  <div class="login-screen">
+    <div class="login-orbs"><div class="lorb lorb1"></div><div class="lorb lorb2"></div><div class="lorb lorb3"></div></div>
+    <div class="login-inner">
+      <svg class="login-logo"><use href="#logo-mark"/></svg>
+      <div class="login-brand">You&amp;i Space</div>
+      <div class="login-tag">SUPPORT EACH OTHER</div>
+      <div class="login-card">
+        <div class="login-h">おかえりなさい</div>
+        <div class="login-sub">支援の輪を、つづけましょう。</div>
+        <div class="input-group">
+          <label class="input-label">メールアドレス</label>
+          <input type="email" class="input" id="login-email" placeholder="example@email.com" autocomplete="username" onkeydown="if(event.key==='Enter')login()">
+        </div>
+        <div class="input-group">
+          <label class="input-label">パスワード</label>
+          <input type="password" class="input" id="login-pass" placeholder="パスワード" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+        </div>
+        <button class="btn-primary" onclick="login()">ログイン</button>
+        <div style="height:10px"></div>
+        <button class="btn-secondary" onclick="goScreen('acctype')">新規会員登録</button>
+        <div style="text-align:center;margin-top:18px"><button class="btn-link" onclick="resetPassword()">パスワードをお忘れですか？</button></div>
+      </div>
+      <div class="login-divider">または</div>
+      <button class="btn-secondary" onclick="guestDemo()" style="background:rgba(255,255,255,.55);border-color:rgba(184,175,214,.3)">ゲストとしてデモを試す</button>
+      <div style="text-align:center;margin-top:16px;font-size:.68rem;color:var(--tl);line-height:1.8">
+        本サービスは、同意を得た限定参加者による実証運用中です。<br>
+        <a style="color:var(--lav2);text-decoration:underline;cursor:pointer" onclick="openLegal('terms')">利用規約</a>　<a style="color:var(--lav2);text-decoration:underline;cursor:pointer" onclick="openLegal('privacy')">プライバシーポリシー</a>　<a style="color:var(--lav2);text-decoration:underline;cursor:pointer" onclick="openLegal('safety')">安全ガイド</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACCOUNT TYPE -->
+<div class="screen no-nav" id="screen-acctype">
+  <div class="onb-screen">
+    <button class="onb-back" onclick="goScreen('login')"><svg class="ic"><use href="#i-back"/></svg> 戻る</button>
+    <div class="onb-step">アカウント種別</div>
+    <h1 class="onb-h">どちらで<br>登録しますか？</h1>
+    <p class="onb-sub">登録後に変更したい場合は、サポートまでご連絡ください。</p>
+    <div class="role-grid">
+      <div class="role-card selected" onclick="selectAcctype(this,'personal')">
+        <div class="role-illust"><svg class="ic" style="width:30px;height:30px"><use href="#il-receiver"/></svg></div>
+        <div>
+          <div class="role-title">個人として参加</div>
+          <div class="role-desc">支援者または受援者として、地域のつながりに加わる</div>
+        </div>
+      </div>
+      <div class="role-card" onclick="selectAcctype(this,'org')">
+        <div class="role-illust"><svg class="ic" style="width:30px;height:30px"><use href="#il-org"/></svg></div>
+        <div>
+          <div class="role-title">団体・行政として参加</div>
+          <div class="role-desc">NPO・自治体・福祉施設として活動する</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="goScreen('signup')">次へ</button>
+  </div>
+</div>
+
+<!-- SIGNUP (email + password) -->
+<div class="screen no-nav" id="screen-signup">
+  <div class="onb-screen">
+    <button class="onb-back" onclick="goScreen('acctype')"><svg class="ic"><use href="#i-back"/></svg> 戻る</button>
+    <div class="onb-step" id="signup-step-label">アカウント情報</div>
+    <h1 class="onb-h">アカウント情報を<br>入力してください</h1>
+    <p class="onb-sub">ご登録のメールに確認用リンクをお送りします。</p>
+
+    <div class="input-group" id="su-orgname-field" style="display:none">
+      <label class="input-label">団体・組織名</label>
+      <input type="text" class="input" id="su-orgname" maxlength="60" placeholder="例：認定NPO法人 ○○の会">
+    </div>
+
+    <div class="input-group">
+      <label class="input-label" id="su-name-label">お名前</label>
+      <input type="text" class="input" id="su-name" maxlength="40" placeholder="例：田中 太郎" autocomplete="name">
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">メールアドレス</label>
+      <input type="email" class="input" id="su-email" placeholder="example@email.com" autocomplete="email">
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">パスワード <span style="font-weight:400;color:var(--tl);font-size:.7rem">（8文字以上）</span></label>
+      <input type="password" class="input" id="su-pass" placeholder="••••••••">
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">パスワード（確認）</label>
+      <input type="password" class="input" id="su-pass2" placeholder="同じパスワードを入力">
+    </div>
+
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 18px;cursor:pointer">
+      <input type="checkbox" id="su-agree" style="margin-top:3px;accent-color:var(--lav)">
+      <span style="font-size:.78rem;color:var(--tl);line-height:1.7">
+        <a style="color:var(--lav2);text-decoration:underline" onclick="event.preventDefault();openLegal('terms')">利用規約</a>と<a style="color:var(--lav2);text-decoration:underline" onclick="event.preventDefault();openLegal('privacy')">プライバシーポリシー</a>を読んで、同意する
+      </span>
+    </label>
+
+    <button class="btn-primary" onclick="completeSignup()">登録を完了する</button>
+  </div>
+</div>
+
+<!-- (関わり方選択は削除しました) -->
+
+<!-- VERIFY -->
+<div class="screen no-nav" id="screen-verify">
+  <div class="onb-screen">
+    <button class="onb-back" onclick="backFromVerify()"><svg class="ic"><use href="#i-back"/></svg> 戻る</button>
+    <div class="onb-step">本人確認</div>
+    <h1 class="onb-h">本人確認をお願いします</h1>
+    <p class="onb-sub">安心して支え合えるよう、本人確認をお願いしています（任意・後からでもOK）。実証期間中は、運営がおひとりずつ丁寧に確認しています。</p>
+    <div class="verify-card" id="verify-card">
+      <div class="verify-illust"><svg class="ic" style="width:22px;height:22px"><use href="#i-id-card"/></svg></div>
+      <div class="verify-body"><div class="verify-title">1. 申請する</div><div class="verify-sub">下のボタンから申請すると、運営からご登録のメールに連絡が届きます</div></div>
+    </div>
+    <div class="verify-card" id="selfie-card">
+      <div class="verify-illust"><svg class="ic" style="width:22px;height:22px"><use href="#i-shield"/></svg></div>
+      <div class="verify-body"><div class="verify-title">2. 運営が確認</div><div class="verify-sub">対面またはオンラインで身分証を提示（画像はアプリに保存されません）。確認後「本人確認済み」マークが付きます</div></div>
+    </div>
+    <div id="verify-status" style="margin-top:18px;font-size:.82rem;color:var(--lav3);line-height:1.8;text-align:center"></div>
+    <div style="margin-top:12px"><button class="btn-primary" id="verify-request-btn" onclick="requestVerify()">本人確認を申請する</button></div>
+  </div>
+</div>
+
+<!-- MAIN PAGE (Providers list + Receiver Map combined) -->
+<div class="screen" id="screen-main">
+  <div class="app-header">
+    <div class="app-h-logo"><span class="dot"></span>You&amp;i Space</div>
+    <div class="app-h-actions">
+      <button class="icon-btn" onclick="navTo('notif')"><svg class="ic"><use href="#i-bell"/></svg><span class="badge"></span></button>
+      <button class="icon-btn" onclick="navTo('profile')"><svg class="ic"><use href="#i-user"/></svg></button>
+    </div>
+  </div>
+
+  <div class="main-hero">
+    <div class="main-hero-row">
+      <div>
+        <div class="main-hero-greet">こんにちは</div>
+        <div class="main-hero-name">田中 太郎 さん</div>
+        <div class="main-hero-stats demo-only">
+          <div class="mh-stat"><svg class="ic"><use href="#i-users"/></svg><b>12</b>人がアクティブ</div>
+          <div class="mh-stat"><svg class="ic"><use href="#i-location"/></svg><b>8</b>件の要請</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab on" onclick="switchMainTab(this,'list')"><svg class="ic"><use href="#i-users"/></svg>支援者リスト</button>
+    <button class="main-tab" onclick="switchMainTab(this,'map')"><svg class="ic"><use href="#i-map"/></svg>受援者マップ</button>
+  </div>
+
+  <!-- LIST PANEL -->
+  <div class="main-panel" id="main-panel-list">
+  <div class="prov-screen">
+    <div class="prov-search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="text" placeholder="名前・スキルで支援者を探す">
+    </div>
+    <div class="prov-filters">
+      <div class="filter-section">
+        <div class="filter-section-label">地域で絞り込み</div>
+        <div class="filter-row" id="region-filters">
+          <select id="region-select" onchange="filterRegionSelect(this.value)" style="width:100%;padding:11px 34px 11px 13px;border:1px solid rgba(184,175,214,.3);border-radius:12px;background-color:#fff;font-family:inherit;font-size:.85rem;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236b6b7a%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>');background-repeat:no-repeat;background-position:right 12px center">
+            <option value="all">すべての地域（全国）</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-label">カテゴリ</div>
+        <div class="filter-row" id="cat-filters">
+          <div class="filter-chip on" onclick="filterCat(this,'all')">すべて</div>
+          <div class="filter-chip" onclick="filterCat(this,'elder')">老老介護</div>
+          <div class="filter-chip" onclick="filterCat(this,'parent')">ひとり親</div>
+          <div class="filter-chip" onclick="filterCat(this,'young')">ヤングケアラー</div>
+          <div class="filter-chip" onclick="filterCat(this,'daily')">日常支援</div>
+        </div>
+      </div>
+    </div>
+    <div class="prov-meta demo-only">
+      <div id="prov-count-info"><span id="prov-region-label">高槻市内</span> / <b id="prov-count">8</b>人が登録中</div>
+      <div class="prov-sort" onclick="toast('並び順を変更：アクティブ順')"><svg class="ic" style="font-size:.85em"><use href="#i-sort"/></svg>アクティブ順<svg class="ic" style="font-size:.8em"><use href="#i-chevron-d"/></svg></div>
+    </div>
+
+    <!-- みんなの投稿（Firestoreリアルタイム） -->
+    <div class="prov-group-h"><span class="online-dot-h" style="background:var(--lav2)"></span>みんなの投稿 <span class="prov-count" id="live-count">0</span></div>
+    <div class="prov-list" id="live-posts">
+      <div style="padding:16px;text-align:center;color:var(--tl);font-size:.8rem;line-height:1.7">まだ投稿がありません。<br>右下の＋から最初の投稿をしてみましょう。</div>
+    </div>
+
+    <div id="demo-providers" class="demo-only">
+    <div class="prov-group-h" style="margin-top:18px"><span class="online-dot-h"></span>おすすめの支援者（サンプル） <span class="prov-count">3</span></div>
+    <div class="prov-list" id="prov-list-active">
+      <div class="prov-card featured" data-region="高槻市" data-cat="elder" onclick="openProvider('高橋 美佐子','green','高',91,'5.0',18,'高槻市','0.5km','active','elder',['老老介護','通院付き添い','話し相手'])">
+        <div class="avatar md green">高<span class="online-dot"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">高橋 美佐子 <span class="name-active">アクティブ</span></div>
+            <div class="prov-trust">91<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag elder">老老介護</span>
+            <span class="prov-tag skill">通院付き添い</span>
+            <span class="prov-tag skill">話し相手</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>5.0<small>(18件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>高槻市 0.5km</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prov-card featured" data-region="高槻市" data-cat="daily" onclick="openProvider('前田 健太郎','sky','前',88,'4.9',24,'高槻市','0.8km','active','daily',['買い物代行','移動支援','家事補助'])">
+        <div class="avatar md sky">前<span class="online-dot"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">前田 健太郎 <span class="name-active">アクティブ</span></div>
+            <div class="prov-trust">88<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag skill">買い物代行</span>
+            <span class="prov-tag skill">移動支援</span>
+            <span class="prov-tag skill">家事補助</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>4.9<small>(24件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>高槻市 0.8km</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prov-card featured" data-region="大阪市内" data-cat="parent" onclick="openProvider('加藤 千夏','pink','加',94,'5.0',32,'大阪市内','4.2km','active','parent',['子育て支援','家事','保育'])">
+        <div class="avatar md pink">加<span class="online-dot"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">加藤 千夏 <span class="name-active">アクティブ</span></div>
+            <div class="prov-trust">94<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag parent">子育て支援</span>
+            <span class="prov-tag skill">家事</span>
+            <span class="prov-tag skill">保育</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>5.0<small>(32件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>大阪市内 4.2km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prov-group-h">本日中</div>
+    <div class="prov-list">
+      <div class="prov-card" data-region="茨木市" data-cat="young" onclick="openProvider('中村 健','sky','中',85,'4.8',12,'茨木市','3.4km','30分前','young',['ヤングケアラー支援','学習サポート'])">
+        <div class="avatar md sky">中<span class="online-dot yellow"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">中村 健</div>
+            <div class="prov-trust">85<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag young">ヤングケアラー支援</span>
+            <span class="prov-tag skill">学習サポート</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>4.8<small>(12件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>茨木市 3.4km</span>
+            <span class="prov-time">30分前</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prov-card" data-region="高槻市" data-cat="elder" onclick="openProvider('渡辺 由美','green','渡',89,'4.9',21,'高槻市','1.2km','2時間前','elder',['老老介護','家事','調理'])">
+        <div class="avatar md green">渡<span class="online-dot yellow"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">渡辺 由美</div>
+            <div class="prov-trust">89<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag elder">老老介護</span>
+            <span class="prov-tag skill">家事</span>
+            <span class="prov-tag skill">調理</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>4.9<small>(21件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>高槻市 1.2km</span>
+            <span class="prov-time">2時間前</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prov-card" data-region="茨木市" data-cat="parent" onclick="openProvider('井上 真理','pink','井',93,'5.0',28,'茨木市','3.0km','4時間前','parent',['ひとり親支援','子育て','送り迎え'])">
+        <div class="avatar md pink">井<span class="online-dot yellow"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">井上 真理</div>
+            <div class="prov-trust">93<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag parent">ひとり親支援</span>
+            <span class="prov-tag skill">子育て</span>
+            <span class="prov-tag skill">送り迎え</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>5.0<small>(28件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>茨木市 3.0km</span>
+            <span class="prov-time">4時間前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prov-group-h">最近</div>
+    <div class="prov-list">
+      <div class="prov-card" data-region="高槻市" data-cat="daily" onclick="openProvider('山本 太一','green','山',82,'4.7',15,'高槻市','2.1km','昨日','daily',['買い物代行','移動支援'])">
+        <div class="avatar md green">山<span class="online-dot offline"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">山本 太一</div>
+            <div class="prov-trust">82<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag skill">買い物代行</span>
+            <span class="prov-tag skill">移動支援</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>4.7<small>(15件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>高槻市 2.1km</span>
+            <span class="prov-time">昨日</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prov-card" data-region="高槻市" data-cat="elder" onclick="openProvider('小林 英樹','sky','小',78,'4.6',9,'高槻市','1.8km','3日前','elder',['多目的支援','話し相手'])">
+        <div class="avatar md sky">小<span class="online-dot offline"></span><span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="prov-body">
+          <div class="prov-row1">
+            <div class="prov-name">小林 英樹</div>
+            <div class="prov-trust">78<small>TRUST</small></div>
+          </div>
+          <div class="prov-tags">
+            <span class="prov-tag elder">多目的支援</span>
+            <span class="prov-tag skill">話し相手</span>
+          </div>
+          <div class="prov-stats">
+            <span class="prov-rating"><svg class="ic ic-fill"><use href="#i-star"/></svg>4.6<small>(9件)</small></span>
+            <span class="prov-loc"><svg class="ic"><use href="#i-location"/></svg>高槻市 1.8km</span>
+            <span class="prov-time">3日前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:8px 18px 24px;text-align:center">
+      <button class="btn-secondary" onclick="toast('さらに読み込みました')">もっと見る</button>
+    </div>
+    </div><!-- /demo-providers -->
+  </div>
+  </div>
+  <!-- /LIST PANEL -->
+
+  <!-- MAP PANEL -->
+  <div class="main-panel" id="main-panel-map" style="display:none">
+    <div class="map-container">
+      <div id="leaflet-map"></div>
+      <div class="map-search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="text" placeholder="地域・条件で探す（全国）" value="">
+      </div>
+      <div class="map-filter">
+        <div class="filter-chip on" onclick="toggleFilter(this)">すべて</div>
+        <div class="filter-chip" onclick="toggleFilter(this)">老老介護</div>
+        <div class="filter-chip" onclick="toggleFilter(this)">ひとり親</div>
+        <div class="filter-chip" onclick="toggleFilter(this)">ヤングケアラー</div>
+        <div class="filter-chip" onclick="toggleFilter(this)">緊急</div>
+      </div>
+    </div>
+    <div class="map-list">
+      <div class="map-list-h" style="display:flex;justify-content:space-between;align-items:center">
+        <div class="demo-only">高槻市内 / 半径3km以内 <b>5件</b> の支援要請</div>
+        <button class="icon-btn" onclick="centerMap()" style="width:32px;height:32px"><svg class="ic" style="font-size:.95rem"><use href="#i-target"/></svg></button>
+      </div>
+      <div class="match-list demo-only">
+        <div class="match-card" onclick="openMatch('鈴木','elder','高齢の母の通院付き添いを週1でお願いしたいです。','1.2km','5.0','スコア92',92)">
+          <div class="avatar md green">鈴<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+          <div class="mc-body">
+            <div class="mc-row1"><div class="mc-name">鈴木 さん</div><div class="mc-dist"><svg class="ic" style="font-size:.85em"><use href="#i-location"/></svg>1.2km</div></div>
+            <div class="mc-desc">高齢の母の通院付き添い（週1）</div>
+            <div class="mc-meta"><span class="mc-cat cat-elder">老老介護</span><span class="mc-stars"><svg class="ic ic-fill" style="font-size:.85em"><use href="#i-star"/></svg>5.0</span></div>
+          </div>
+        </div>
+        <div class="match-card" onclick="openMatch('木村','elder','夫の通院に同行できる方を探しています。月2回程度。','3.4km','4.9','スコア88',88)">
+          <div class="avatar md green">木<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+          <div class="mc-body">
+            <div class="mc-row1"><div class="mc-name">木村 さん</div><div class="mc-dist"><svg class="ic" style="font-size:.85em"><use href="#i-location"/></svg>3.4km</div></div>
+            <div class="mc-desc">夫の通院同行（月2回）</div>
+            <div class="mc-meta"><span class="mc-cat cat-elder">老老介護</span><span class="mc-stars"><svg class="ic ic-fill" style="font-size:.85em"><use href="#i-star"/></svg>4.9</span></div>
+          </div>
+        </div>
+        <div class="match-card" onclick="openMatch('林','parent','子の食事準備を週2でお願いします。','1.8km','5.0','ひとり親',91)">
+          <div class="avatar md pink">林<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+          <div class="mc-body">
+            <div class="mc-row1"><div class="mc-name">林 さん</div><div class="mc-dist"><svg class="ic" style="font-size:.85em"><use href="#i-location"/></svg>1.8km</div></div>
+            <div class="mc-desc">子の食事準備（週2）</div>
+            <div class="mc-meta"><span class="mc-cat cat-parent">ひとり親</span><span class="mc-stars"><svg class="ic ic-fill" style="font-size:.85em"><use href="#i-star"/></svg>5.0</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="map-empty" style="display:none;padding:24px;text-align:center;color:var(--tl);font-size:.82rem;line-height:1.8">近くの支援要請はまだありません。<br>投稿が増えると、ここに表示されます。</div>
+    </div>
+  </div>
+  <!-- /MAP PANEL -->
+</div>
+
+<!-- (旧 home/map スクリーンは screen-main に統合済み) -->
+
+<!-- POST -->
+<div class="screen no-nav" id="screen-post">
+  <div class="app-header">
+    <div class="app-h-back" onclick="navTo('main')"><svg class="ic"><use href="#i-back"/></svg>新しい投稿</div>
+    <div class="app-h-actions"><button class="icon-btn" onclick="navTo('main')"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="post-screen">
+    <div class="post-toggle">
+      <button class="pt-btn on" onclick="togglePost(this)"><svg class="ic" style="font-size:1em"><use href="#il-provider"/></svg>支援したい</button>
+      <button class="pt-btn" onclick="togglePost(this)"><svg class="ic" style="font-size:1em"><use href="#il-receiver"/></svg>助けを求める</button>
+    </div>
+    <div class="post-field"><label class="post-label">タイトル <span style="font-weight:400;color:var(--tl);font-size:.74rem">（60文字まで）</span></label><input type="text" class="post-input" id="post-title" maxlength="60" placeholder="例：高槻市内で買い物代行できます"></div>
+    <div class="post-field"><label class="post-label">地域 <span style="font-weight:400;color:var(--tl);font-size:.74rem">（大まかで大丈夫です）</span></label>
+      <select class="post-input" id="post-pref" style="-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236b6b7a%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>');background-repeat:no-repeat;background-position:right 12px center;padding-right:34px">
+        <option value="">都道府県を選択（任意）</option>
+      </select>
+    </div>
+    <div class="post-field"><label class="post-label">市区町村・エリア <span style="font-weight:400;color:var(--tl);font-size:.74rem">（任意）</span></label><input type="text" class="post-input" id="post-area" maxlength="40" placeholder="例：高槻市 ○○駅周辺（番地は不要）"></div>
+    <div class="post-field">
+      <label class="post-label">カテゴリ <span style="font-weight:400;color:var(--tl);font-size:.74rem">（複数選択可）</span></label>
+      <div class="cat-pick cat-pick-3">
+        <div class="cat-opt on" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#il-elder"/></svg>老老介護</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#il-parent"/></svg>ひとり親</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#il-young"/></svg>ヤングケアラー</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-medical"/></svg>通院付き添い</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-shopping"/></svg>買い物代行</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-house"/></svg>家事・育児</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-book"/></svg>学習サポート</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-chat"/></svg>話し相手</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-car"/></svg>移動支援</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic ic-fill"><use href="#il-emerg"/></svg>緊急</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-shield"/></svg>災害支援</div>
+        <div class="cat-opt" onclick="selectCatMulti(this)"><svg class="cat-illust ic"><use href="#i-grid"/></svg>その他</div>
+      </div>
+    </div>
+    <div class="post-field"><label class="post-label">詳細 <span style="font-weight:400;color:var(--tl);font-size:.74rem">（800文字まで）</span></label><textarea class="post-textarea" id="post-detail" maxlength="800" placeholder="どんな支援か、いつ、どこで、どんな状況か——できるだけ具体的に書くと、マッチングしやすくなります。※電話番号・番地などの個人情報は書かず、マッチング後のメッセージで伝えましょう。"></textarea></div>
+    <div class="post-field">
+      <label class="post-label">写真（任意）</label>
+      <div class="photo-upload" onclick="openPhotoPicker()">
+        <svg class="ic"><use href="#i-camera"/></svg>
+        <div class="photo-upload-text">タップして写真を追加<br><small>支援の質を担保するため、状況がわかる写真の提示を推奨</small></div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="submitPost()" style="margin-top:8px">投稿する</button>
+  </div>
+</div>
+
+<!-- MESSAGES -->
+<div class="screen" id="screen-msg">
+  <div class="app-header">
+    <div class="app-h-logo"><span class="dot"></span>メッセージ</div>
+    <div class="app-h-actions"><button class="icon-btn" onclick="toast('気になる投稿を開いて「メッセージを送る」から会話を始められます')"><svg class="ic"><use href="#i-edit"/></svg></button></div>
+  </div>
+  <div class="msg-screen">
+    <div class="msg-search"><svg class="ic"><use href="#i-search"/></svg><input type="text" placeholder="メッセージを検索" oninput="filterConvs(this.value)"></div>
+    <div class="msg-list">
+      <div id="msg-empty" style="display:none;padding:30px 20px;text-align:center;color:var(--tl);font-size:.85rem;line-height:1.9">まだメッセージがありません。<br>気になる投稿を開いて<br>「メッセージを送る」から会話を始めましょう。</div>
+      <div id="conv-list"></div>
+      <div id="msg-demo" class="demo-only">
+      <div class="msg-item" onclick="openChat('鈴木','green','鈴')">
+        <div class="avatar md green">鈴<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="mc-body">
+          <div class="msg-row1"><div class="msg-name">鈴木 さん <span class="msg-unread">2</span></div><div class="msg-time">14:32</div></div>
+          <div class="msg-preview">明日の14時に駅前で待ち合わせで大丈夫ですか？</div>
+        </div>
+      </div>
+      <div class="msg-item" onclick="openChat('佐藤','pink','佐')">
+        <div class="avatar md pink">佐<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="mc-body">
+          <div class="msg-row1"><div class="msg-name">佐藤 さん</div><div class="msg-time">昨日</div></div>
+          <div class="msg-preview">本当にありがとうございました。助かりました。</div>
+        </div>
+      </div>
+      <div class="msg-item" onclick="openChat('山田','sky','山')">
+        <div class="avatar md sky">山<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="mc-body">
+          <div class="msg-row1"><div class="msg-name">山田 さん</div><div class="msg-time">月曜</div></div>
+          <div class="msg-preview">試験お疲れさまでした！結果はいかがでしたか？</div>
+        </div>
+      </div>
+      <div class="msg-item" onclick="openChat('高槻市役所 福祉課','gray','高')">
+        <div class="avatar md gray">高<span class="v" style="background:var(--sky2)"><svg class="ic" style="font-size:.6rem"><use href="#i-shield"/></svg></span></div>
+        <div class="mc-body">
+          <div class="msg-row1"><div class="msg-name">高槻市役所 福祉課</div><div class="msg-time">5/15</div></div>
+          <div class="msg-preview">地域支援者表彰の対象となりました。詳細は…</div>
+        </div>
+      </div>
+      <div class="msg-item" onclick="openChat('林','pink','林')">
+        <div class="avatar md pink">林<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="mc-body">
+          <div class="msg-row1"><div class="msg-name">林 さん</div><div class="msg-time">5/13</div></div>
+          <div class="msg-preview">来週もよろしくお願いします</div>
+        </div>
+      </div>
+      </div><!-- /msg-demo -->
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="screen no-nav chat-screen" id="screen-chat">
+  <div class="app-header">
+    <div class="app-h-back" onclick="navTo('msg')"><svg class="ic"><use href="#i-back"/></svg></div>
+    <div style="flex:1;display:flex;align-items:center;gap:10px;padding:0 8px;cursor:pointer" onclick="openChatPartner()">
+      <div class="avatar sm" id="chat-avatar">＿</div>
+      <div>
+        <div style="font-size:.92rem;font-weight:500" id="chat-name">—</div>
+        <div style="font-size:.66rem;color:var(--sage2);display:flex;align-items:center;gap:4px" id="chat-presence"><span style="width:6px;height:6px;border-radius:50%;background:var(--sage2)"></span>オンライン</div>
+      </div>
+    </div>
+    <div class="app-h-actions"><button class="icon-btn" onclick="openChatMenu()"><svg class="ic"><use href="#i-settings"/></svg></button></div>
+  </div>
+  <div id="chat-safety" style="display:none;padding:9px 16px;background:rgba(200,184,122,.14);border-bottom:1px solid rgba(200,184,122,.25);font-size:.68rem;color:#8a7a45;line-height:1.6">はじめての相手とは、日中・人通りのある場所で会いましょう。金銭の要求・外部サービスへの誘導があったら、右上の <svg class="ic" style="width:11px;height:11px;vertical-align:-1px"><use href="#i-settings"/></svg> から通報できます。<a style="text-decoration:underline;cursor:pointer" onclick="openLegal('safety')">安全ガイド</a></div>
+  <div class="chat-thread" id="chat-thread">
+    <div class="chat-meta">今日 14:00</div>
+    <div class="bubble-wrap">
+      <div class="avatar sm bub1">＿</div>
+      <div><div class="bubble">はじめまして。投稿をご覧いただきありがとうございます。</div><div class="bubble-time">14:02</div></div>
+    </div>
+    <div class="bubble-wrap me"><div><div class="bubble">こちらこそありがとうございます。明日14時に駅前で大丈夫ですか？</div><div class="bubble-time">14:25</div></div></div>
+    <div class="bubble-wrap">
+      <div class="avatar sm bub1">＿</div>
+      <div><div class="bubble">はい、大丈夫です。よろしくお願いします。</div><div class="bubble-time">14:32</div></div>
+    </div>
+    <div class="bubble-wrap">
+      <div class="avatar sm bub1">＿</div>
+      <div><div class="bubble">当日もし遅れる場合はこちらから連絡します。</div><div class="bubble-time">14:32</div></div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <button class="icon-btn" onclick="toast('添付メニューを開きました')"><svg class="ic"><use href="#i-plus"/></svg></button>
+    <input type="text" class="chat-input-field" placeholder="メッセージを入力" id="chat-field" onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()"><svg class="ic"><use href="#i-send"/></svg></button>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="screen no-nav" id="screen-notif">
+  <div class="app-header">
+    <div class="app-h-back" onclick="navTo('main')"><svg class="ic"><use href="#i-back"/></svg>お知らせ</div>
+    <div class="app-h-actions"><button class="icon-btn" onclick="markAllRead()"><svg class="ic"><use href="#i-check"/></svg></button></div>
+  </div>
+  <div class="notif-list">
+    <div id="notif-empty" style="display:none;padding:34px 20px;text-align:center;color:var(--tl);font-size:.85rem;line-height:1.9">新しいお知らせはありません。<br>メッセージが届いたり、マッチングが成立すると<br>ここに表示されます。</div>
+    <div class="demo-only">
+    <div class="notif-group-h">新着</div>
+    <div class="notif-item unread" onclick="openChat('鈴木','green','鈴')">
+      <div class="notif-illust"><svg class="ic" style="width:18px;height:18px"><use href="#i-chat"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-title">鈴木さんから新しいメッセージ</div>
+        <div class="notif-desc">明日の14時に駅前で待ち合わせで大丈夫ですか？</div>
+        <div class="notif-time">2分前</div>
+      </div>
+    </div>
+    <div class="notif-item unread" onclick="navTo('profile')">
+      <div class="notif-illust gold"><svg class="ic ic-fill" style="width:18px;height:18px"><use href="#i-star"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-title">高橋さんから評価が届きました</div>
+        <div class="notif-desc">★5.0 「丁寧で安心できる方でした」</div>
+        <div class="notif-time">2時間前</div>
+      </div>
+    </div>
+    <div class="notif-item unread" onclick="navTo('profile')">
+      <div class="notif-illust sage"><svg class="ic" style="width:18px;height:18px"><use href="#i-medal"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-title">バッジを獲得しました</div>
+        <div class="notif-desc">「継続支援 8ヶ月」のバッジが追加されました</div>
+        <div class="notif-time">昨日 09:14</div>
+      </div>
+    </div>
+    <div class="notif-group-h">これまで</div>
+    <div class="notif-item" onclick="navTo('rewards')">
+      <div class="notif-illust gold"><svg class="ic" style="width:18px;height:18px"><use href="#i-gift"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-title">＆ポイントの引き換え完了</div>
+        <div class="notif-desc">高槻市内カフェクーポン（−500＆pt）</div>
+        <div class="notif-time">3日前</div>
+      </div>
+    </div>
+    <div class="notif-item" onclick="openChat('高槻市役所 福祉課','gray','高')">
+      <div class="notif-illust"><svg class="ic" style="width:18px;height:18px"><use href="#i-shield"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-title">高槻市役所からのお知らせ</div>
+        <div class="notif-desc">地域支援者表彰の対象となりました。詳細をご確認ください。</div>
+        <div class="notif-time">5/15</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-illust"><svg class="ic" style="width:18px;height:18px"><use href="#i-info"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-title">プライバシーポリシーが更新されました</div>
+        <div class="notif-desc">主要な変更点と新しい条項についてご確認ください。</div>
+        <div class="notif-time">5/10</div>
+      </div>
+    </div>
+    </div><!-- /demo-only -->
+  </div>
+</div>
+
+<!-- REWARDS -->
+<div class="screen" id="screen-rewards">
+  <div class="app-header">
+    <div class="app-h-logo"><span class="dot"></span>＆ポイント</div>
+    <div class="app-h-actions">
+      <button class="icon-btn" onclick="navTo('notif')"><svg class="ic"><use href="#i-bell"/></svg><span class="badge"></span></button>
+      <button class="icon-btn" onclick="openHistory('use')"><svg class="ic"><use href="#i-info"/></svg></button>
+    </div>
+  </div>
+  <div class="rewards-screen">
+    <div class="rew-balance">
+      <div class="rew-balance-lbl">CURRENT BALANCE</div>
+      <div class="rew-balance-num"><span id="rew-balance-num">1,240</span><span style="font-size:1.3rem;margin-left:6px">＆pt</span></div>
+      <div class="rew-balance-sub" id="rew-balance-sub">獲得：1,740pt ／ 使用：500pt</div>
+    </div>
+    <div class="rew-tabs">
+      <div class="rew-tab on" onclick="rewTab(this,'coupon')">クーポン</div>
+      <div class="rew-tab" onclick="rewTab(this,'donate')">寄付</div>
+      <div class="rew-tab" onclick="rewTab(this,'service')">サービス</div>
+      <div class="rew-tab" onclick="rewTab(this,'cert')">証明書発行</div>
+    </div>
+
+    <!-- COUPONS -->
+    <div class="rew-grid" id="rew-coupon">
+      <div class="rew-card" onclick="redeem('カフェ ハコモリ クーポン','500')">
+        <div class="rew-img green"><svg class="ic" style="width:36px;height:36px"><use href="#i-gift"/></svg></div>
+        <div class="rew-cat">高槻市内・飲食</div>
+        <div class="rew-name">カフェ ハコモリ<br>500円クーポン</div>
+        <div class="rew-price">500<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('商店街共通券','1000')">
+        <div class="rew-img"><svg class="ic" style="width:36px;height:36px"><use href="#i-globe"/></svg></div>
+        <div class="rew-cat">高槻商店街連合</div>
+        <div class="rew-name">商店街<br>1,000円共通券</div>
+        <div class="rew-price">1,000<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('セレクト書店クーポン','600')">
+        <div class="rew-img sky"><svg class="ic" style="width:36px;height:36px"><use href="#i-bookmark"/></svg></div>
+        <div class="rew-cat">市内書店</div>
+        <div class="rew-name">セレクト書店<br>600円クーポン</div>
+        <div class="rew-price">600<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('お弁当 結','450')">
+        <div class="rew-img green"><svg class="ic" style="width:36px;height:36px"><use href="#i-heart"/></svg></div>
+        <div class="rew-cat">高槻市内・お弁当</div>
+        <div class="rew-name">お弁当 結<br>450円クーポン</div>
+        <div class="rew-price">450<small>＆pt</small></div>
+      </div>
+    </div>
+
+    <!-- DONATIONS -->
+    <div class="rew-grid" id="rew-donate" style="display:none">
+      <div class="rew-card" onclick="redeem('地域包括支援センターへ寄付','500')">
+        <div class="rew-img green"><svg class="ic" style="width:36px;height:36px"><use href="#i-heart"/></svg></div>
+        <div class="rew-cat">高槻市・福祉</div>
+        <div class="rew-name">地域包括支援<br>センターへ寄付</div>
+        <div class="rew-price">500<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('こども食堂支援','300')">
+        <div class="rew-img pink"><svg class="ic" style="width:36px;height:36px"><use href="#il-parent"/></svg></div>
+        <div class="rew-cat">NPO・子育て</div>
+        <div class="rew-name">こども食堂<br>運営支援</div>
+        <div class="rew-price">300<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('ヤングケアラー支援','500')">
+        <div class="rew-img sky"><svg class="ic" style="width:36px;height:36px"><use href="#il-young"/></svg></div>
+        <div class="rew-cat">NPO・若者支援</div>
+        <div class="rew-name">ヤングケアラー<br>支援基金</div>
+        <div class="rew-price">500<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('災害支援基金','1000')">
+        <div class="rew-img gold"><svg class="ic" style="width:36px;height:36px"><use href="#i-shield"/></svg></div>
+        <div class="rew-cat">災害復興</div>
+        <div class="rew-name">災害支援<br>基金</div>
+        <div class="rew-price">1,000<small>＆pt</small></div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="rew-grid" id="rew-service" style="display:none">
+      <div class="rew-card" onclick="redeem('PRO機能1ヶ月体験','1200')">
+        <div class="rew-img gold"><svg class="ic ic-fill" style="width:36px;height:36px"><use href="#i-star"/></svg></div>
+        <div class="rew-cat">プレミアム</div>
+        <div class="rew-name">PRO機能<br>1ヶ月体験</div>
+        <div class="rew-price">1,200<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('プロフィール強調表示','400')">
+        <div class="rew-img"><svg class="ic" style="width:36px;height:36px"><use href="#i-trophy"/></svg></div>
+        <div class="rew-cat">マッチング強化</div>
+        <div class="rew-name">プロフィール<br>強調表示 7日間</div>
+        <div class="rew-price">400<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('優先マッチング','700')">
+        <div class="rew-img green"><svg class="ic" style="width:36px;height:36px"><use href="#i-target"/></svg></div>
+        <div class="rew-cat">マッチング強化</div>
+        <div class="rew-name">優先マッチング<br>1ヶ月</div>
+        <div class="rew-price">700<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('アバターカスタマイズ','250')">
+        <div class="rew-img pink"><svg class="ic" style="width:36px;height:36px"><use href="#i-user"/></svg></div>
+        <div class="rew-cat">プロフィール装飾</div>
+        <div class="rew-name">限定アバター<br>カスタマイズ</div>
+        <div class="rew-price">250<small>＆pt</small></div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="rew-grid" id="rew-cert" style="display:none">
+      <div class="rew-card" onclick="redeem('支援活動証明書（PDF）','300')">
+        <div class="rew-img gold"><svg class="ic" style="width:36px;height:36px"><use href="#i-medal"/></svg></div>
+        <div class="rew-cat">公式書類</div>
+        <div class="rew-name">支援活動証明書<br>（PDF）</div>
+        <div class="rew-price">300<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('地域貢献証明書','600')">
+        <div class="rew-img sky"><svg class="ic" style="width:36px;height:36px"><use href="#i-shield"/></svg></div>
+        <div class="rew-cat">行政連携</div>
+        <div class="rew-name">地域貢献<br>証明書</div>
+        <div class="rew-price">600<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('累計実績レポート','450')">
+        <div class="rew-img"><svg class="ic" style="width:36px;height:36px"><use href="#i-bookmark"/></svg></div>
+        <div class="rew-cat">統計レポート</div>
+        <div class="rew-name">累計実績<br>レポート</div>
+        <div class="rew-price">450<small>＆pt</small></div>
+      </div>
+      <div class="rew-card" onclick="redeem('カスタム証明書発行','1500')">
+        <div class="rew-img gold"><svg class="ic ic-fill" style="width:36px;height:36px"><use href="#i-trophy"/></svg></div>
+        <div class="rew-cat">プレミアム書類</div>
+        <div class="rew-name">カスタム<br>証明書発行</div>
+        <div class="rew-price">1,500<small>＆pt</small></div>
+      </div>
+    </div>
+
+    <div style="background:rgba(184,175,214,.06);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:16px;display:flex;gap:10px;align-items:center;cursor:pointer" onclick="openHistory('use')">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2)"><svg class="ic"><use href="#i-info"/></svg></div>
+      <div style="flex:1">
+        <div style="font-size:.86rem;font-weight:500">利用履歴を見る</div>
+        <div style="font-size:.74rem;color:var(--tl)">これまでの獲得・使用ポイント</div>
+      </div>
+      <svg class="ic" style="color:var(--ttl)"><use href="#i-chevron-r"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY -->
+<div class="screen" id="screen-comm">
+  <div class="app-header">
+    <div class="app-h-logo"><span class="dot"></span>コミュニティ</div>
+    <div class="app-h-actions"><button class="icon-btn" onclick="toast('投稿を検索します')"><svg class="ic"><use href="#i-search"/></svg></button></div>
+  </div>
+  <div class="comm-screen">
+    <div class="comm-banner">
+      <div class="comm-banner-h">支援者・受援者が想いを綴る場所</div>
+      <div class="comm-banner-sub">活動の振り返り、感謝の言葉、課題の共有——みんなで支援の輪を育てる場所です。</div>
+    </div>
+    <div class="comm-post">
+      <div class="comm-post-h">
+        <div class="avatar md green">高<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="cp-meta"><div class="cp-name">高橋 美佐子 さん</div><div class="cp-time">2時間前 ／ 高槻市</div></div>
+      </div>
+      <div class="cp-text">田中さんに母の付き添いをお願いして3ヶ月目になります。丁寧で頼りになる方で、母も「あの方が来てくれるのが楽しみ」と言っています。本当に出会えて良かった。</div>
+      <div class="cp-actions">
+        <div class="cp-action" onclick="cpLike(this)"><svg class="ic"><use href="#i-heart"/></svg><span>24</span></div>
+        <div class="cp-action" onclick="openComments()"><svg class="ic"><use href="#i-comment"/></svg><span>5</span></div>
+        <div class="cp-action" onclick="openShare()"><svg class="ic"><use href="#i-share"/></svg>シェア</div>
+      </div>
+    </div>
+    <div class="comm-post">
+      <div class="comm-post-h">
+        <div class="avatar md sky">中<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+        <div class="cp-meta"><div class="cp-name">中村 健 さん</div><div class="cp-time">5時間前 ／ 茨木市</div></div>
+      </div>
+      <div class="cp-text">ヤングケアラーとして家族を支える子たちに、もっと制度的なバックアップが必要だと感じます。学校との連携、行政の認識——変えていきたいことがたくさん。</div>
+      <div class="cp-actions">
+        <div class="cp-action" onclick="cpLike(this)"><svg class="ic"><use href="#i-heart"/></svg><span>47</span></div>
+        <div class="cp-action" onclick="openComments()"><svg class="ic"><use href="#i-comment"/></svg><span>12</span></div>
+        <div class="cp-action" onclick="openShare()"><svg class="ic"><use href="#i-share"/></svg>シェア</div>
+      </div>
+    </div>
+    <div class="comm-post">
+      <div class="comm-post-h">
+        <div class="avatar md gray">高<span class="v" style="background:var(--sky2)"><svg class="ic" style="font-size:.6rem"><use href="#i-shield"/></svg></span></div>
+        <div class="cp-meta"><div class="cp-name">高槻市役所 福祉課</div><div class="cp-time">昨日 ／ 公式</div></div>
+      </div>
+      <div class="cp-text">6月から地域包括支援センターとYou&amp;i Spaceの連携実証を開始します。詳細は追って発表します。</div>
+      <div class="cp-actions">
+        <div class="cp-action" onclick="cpLike(this)"><svg class="ic"><use href="#i-heart"/></svg><span>132</span></div>
+        <div class="cp-action" onclick="openComments()"><svg class="ic"><use href="#i-comment"/></svg><span>38</span></div>
+        <div class="cp-action" onclick="openShare()"><svg class="ic"><use href="#i-share"/></svg>シェア</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen profile-screen" id="screen-profile">
+  <div class="app-header">
+    <div class="app-h-logo"><span class="dot"></span>マイページ</div>
+    <div class="app-h-actions">
+      <button class="icon-btn" onclick="navTo('settings')"><svg class="ic"><use href="#i-settings"/></svg></button>
+      <button class="icon-btn" onclick="logout()"><svg class="ic"><use href="#i-logout"/></svg></button>
+    </div>
+  </div>
+  <div class="profile-hero">
+    <div class="avatar xl" style="margin:0 auto">田<span class="v" id="prof-verify-badge"><svg class="ic" style="font-size:.8rem"><use href="#i-check"/></svg></span></div>
+    <div class="prof-name">田中 太郎</div>
+    <div class="prof-bio">高槻市在住 / 会社員</div>
+    <div class="prof-roles">
+      <span class="prof-role">＆ Provider</span>
+      <span class="prof-role">＆ Receiver</span>
+      <span class="prof-role" id="prof-verify-chip">本人確認済</span>
+    </div>
+  </div>
+
+  <!-- 信頼スコア & ＆ポイント カード -->
+  <div class="score-card" style="margin:16px 18px;padding:24px 22px">
+    <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:20px;align-items:center;position:relative;z-index:1">
+      <div style="text-align:center">
+        <div class="score-label" style="margin-bottom:8px">TRUST SCORE</div>
+        <div id="prof-trust" style="font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;line-height:1;color:#fff">782</div>
+        <div id="prof-trust-chip" style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;padding:3px 10px;border-radius:14px;background:rgba(200,232,212,.22);color:#c8e8d4;font-size:.7rem;font-weight:500">
+          <svg class="ic" style="font-size:.85em"><use href="#i-chevron-r"/></svg>+12 今月
+        </div>
+      </div>
+      <div style="width:1px;height:74px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.35),transparent);justify-self:center"></div>
+      <div style="text-align:center">
+        <div class="score-label" style="margin-bottom:8px">＆ POINTS</div>
+        <div id="prof-points" style="font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;line-height:1;color:#fceea8">1,240</div>
+        <div style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;padding:3px 10px;border-radius:14px;background:rgba(252,238,168,.18);color:#fceea8;font-size:.7rem;font-weight:500">
+          <svg class="ic" style="font-size:.85em"><use href="#i-gift"/></svg>使える
+        </div>
+      </div>
+    </div>
+    <div class="score-bar" style="margin-top:22px"><div class="score-fill"></div></div>
+    <div class="score-tags" id="prof-badges" style="margin-top:14px;justify-content:center">
+      <span class="score-tag"><svg class="ic" style="font-size:.85em"><use href="#i-trophy"/></svg>支援実績 42</span>
+      <span class="score-tag"><svg class="ic" style="font-size:.85em"><use href="#i-comment"/></svg>評価 38</span>
+      <span class="score-tag"><svg class="ic" style="font-size:.85em"><use href="#i-medal"/></svg>継続 8ヶ月</span>
+    </div>
+  </div>
+
+  <!-- クイックアクション -->
+  <div class="qa-grid" style="padding:0 18px">
+    <div class="qa" onclick="navTo('notif')">
+      <div class="qa-illust"><svg class="ic"><use href="#i-bell"/></svg></div>
+      <div class="qa-label">お知らせ</div>
+    </div>
+    <div class="qa" onclick="openHistory('support')">
+      <div class="qa-illust"><svg class="ic"><use href="#i-trophy"/></svg></div>
+      <div class="qa-label">支援実績</div>
+    </div>
+    <div class="qa" onclick="navTo('comm')">
+      <div class="qa-illust"><svg class="ic"><use href="#i-globe"/></svg></div>
+      <div class="qa-label">コミュニティ</div>
+    </div>
+    <div class="qa" onclick="openHistory('fav')">
+      <div class="qa-illust"><svg class="ic"><use href="#i-bookmark"/></svg></div>
+      <div class="qa-label">お気に入り</div>
+    </div>
+  </div>
+
+  <!-- 自分の投稿の管理 -->
+  <div class="set-section" style="margin:14px 18px 0">
+    <div class="set-item" onclick="openMyPosts()">
+      <div class="set-icon"><svg class="ic"><use href="#i-edit"/></svg></div>
+      <div class="set-label">自分の投稿を管理<div style="font-size:.7rem;color:var(--tl);margin-top:2px">支援・受援の投稿を編集／削除</div></div>
+      <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+    </div>
+  </div>
+
+  <!-- 最近の活動 -->
+  <div class="sec-block" id="prof-activity">
+    <div class="sec-h">
+      <div class="sec-h-title">最近の活動</div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-h">
+        <div class="feed-dot"></div>
+        <div class="feed-text"><b>高橋さん</b>があなたを評価しました</div>
+        <div class="feed-time">2時間前</div>
+      </div>
+      <div class="feed-text" style="margin-left:18px">「丁寧で安心できる方でした。また是非お願いしたいです。」</div>
+      <div style="margin-left:18px;margin-top:6px"><span class="feed-point">＋12 ＆pt</span></div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-h">
+        <div class="feed-dot" style="background:var(--lav)"></div>
+        <div class="feed-text"><b>支援実績バッジ</b>「継続支援8ヶ月」を獲得</div>
+        <div class="feed-time">昨日</div>
+      </div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-h">
+        <div class="feed-dot" style="background:var(--gold)"></div>
+        <div class="feed-text">＆ポイントで<b>高槻市内カフェクーポン</b>と交換</div>
+        <div class="feed-time">3日前</div>
+      </div>
+      <div style="margin-left:18px;margin-top:6px"><span class="feed-point minus">−500 ＆pt</span></div>
+    </div>
+  </div>
+
+  <div class="score-detail" style="margin-top:18px">
+    <div class="sd-h"><div class="sd-title">信頼スコアの内訳</div><div class="sd-value" id="prof-trust2">782</div></div>
+    <div class="sd-bars" id="prof-scorebars">
+      <div class="sd-bar-row"><div class="sd-bar-lbl">支援実績</div><div class="sd-bar-track"><div class="sd-bar-fill" style="width:88%"></div></div><div class="sd-bar-val">88</div></div>
+      <div class="sd-bar-row"><div class="sd-bar-lbl">評価平均</div><div class="sd-bar-track"><div class="sd-bar-fill" style="width:96%"></div></div><div class="sd-bar-val">96</div></div>
+      <div class="sd-bar-row"><div class="sd-bar-lbl">継続性</div><div class="sd-bar-track"><div class="sd-bar-fill" style="width:72%"></div></div><div class="sd-bar-val">72</div></div>
+      <div class="sd-bar-row"><div class="sd-bar-lbl">人柄資本</div><div class="sd-bar-track"><div class="sd-bar-fill" style="width:81%"></div></div><div class="sd-bar-val">81</div></div>
+    </div>
+  </div>
+  <div class="sec-block" id="prof-certs">
+    <div class="sec-h"><div class="sec-h-title">デジタル証明書</div><div class="sec-h-more">すべて見る <svg class="ic" style="font-size:.85em"><use href="#i-chevron-r"/></svg></div></div>
+    <div class="cert-list">
+      <div class="cert" onclick="openCert('継続支援バッジ（8ヶ月）','2026.05.13','高槻市内 老老介護支援','YIS-CER-2026-05-1042','gold','i-medal')">
+        <div class="cert-illust"><svg class="ic" style="width:22px;height:22px"><use href="#i-medal"/></svg></div>
+        <div class="cert-body"><div class="cert-title">継続支援バッジ（8ヶ月）</div><div class="cert-meta">2026.05.13 ／ 高槻市内 老老介護支援</div></div>
+        <div class="cert-action">表示 <svg class="ic" style="font-size:.85em"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="cert" onclick="openCert('ヤングケアラー支援認証','2026.03.20','高槻市役所 福祉課発行','YIS-OFC-2026-03-0218','sky','i-shield')">
+        <div class="cert-illust sky"><svg class="ic" style="width:22px;height:22px"><use href="#i-shield"/></svg></div>
+        <div class="cert-body"><div class="cert-title">ヤングケアラー支援認証</div><div class="cert-meta">2026.03.20 ／ 高槻市役所 福祉課</div></div>
+        <div class="cert-action">表示 <svg class="ic" style="font-size:.85em"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="cert" onclick="openCert('初回支援完了','2025.09.15','You&amp;i Space システム発行','YIS-SYS-2025-09-0001','lav','i-star')">
+        <div class="cert-illust lav"><svg class="ic ic-fill" style="width:22px;height:22px"><use href="#i-star"/></svg></div>
+        <div class="cert-body"><div class="cert-title">初回支援完了</div><div class="cert-meta">2025.09.15 ／ You&amp;i Space 発行</div></div>
+        <div class="cert-action">表示 <svg class="ic" style="font-size:.85em"><use href="#i-chevron-r"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <!-- ＆ポイント交換への大きな導線 -->
+  <div style="padding:18px;padding-top:8px">
+    <div onclick="navTo('rewards')" style="background:linear-gradient(135deg,#fceea8,#e8c87a,#d9a55c);color:#5c4520;padding:18px 20px;border-radius:18px;cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:0 6px 20px rgba(200,168,90,.25);position:relative;overflow:hidden">
+      <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 70%);border-radius:50%"></div>
+      <div style="width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1"><svg class="ic" style="width:24px;height:24px"><use href="#i-gift"/></svg></div>
+      <div style="flex:1;position:relative;z-index:1">
+        <div style="font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:500">＆ポイントを使う</div>
+        <div style="font-size:.74rem;opacity:.78;margin-top:2px">クーポン・寄付・サービス・証明書発行</div>
+      </div>
+      <svg class="ic" style="position:relative;z-index:1"><use href="#i-chevron-r"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER USER PROFILE -->
+<div class="screen no-nav" id="screen-uprof">
+  <div class="app-header">
+    <div class="app-h-back" onclick="goBackFromUprof()"><svg class="ic"><use href="#i-back"/></svg>プロフィール</div>
+    <div class="app-h-actions"><button class="icon-btn" onclick="toast('通報フォームを開きました')"><svg class="ic"><use href="#i-alert"/></svg></button></div>
+  </div>
+  <div class="uprof-hero">
+    <div class="avatar xl green" style="margin:0 auto">鈴<span class="v"><svg class="ic" style="font-size:.8rem"><use href="#i-check"/></svg></span></div>
+    <div class="prof-name">鈴木 智子 さん</div>
+    <div class="prof-bio">高槻市・3年前から母（85）を介護中</div>
+    <div class="prof-roles">
+      <span class="prof-role">＆ Receiver</span>
+      <span class="prof-role">本人確認済</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;padding:14px 18px 12px">
+    <div class="stat-card"><div class="stat-num">92</div><div class="stat-label">TRUST SCORE</div></div>
+    <div class="stat-card"><div class="stat-num">5.0</div><div class="stat-label">評価平均</div></div>
+    <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">受援回数</div></div>
+  </div>
+  <div class="uprof-section">
+    <h4>自己紹介</h4>
+    <p>夫を亡くしてから、母と二人で暮らしています。母の通院や買い物のサポートを必要としており、温かい繋がりを求めています。</p>
+  </div>
+  <div class="uprof-section">
+    <h4>必要としている支援</h4>
+    <div class="uprof-skills">
+      <span class="uprof-skill">通院付き添い</span>
+      <span class="uprof-skill">買い物代行</span>
+      <span class="uprof-skill">話し相手</span>
+      <span class="uprof-skill">家事補助</span>
+    </div>
+  </div>
+  <div class="uprof-section">
+    <h4>これまでの評価（14件）</h4>
+    <div class="uprof-review">
+      <div class="uprof-review-h">
+        <div class="uprof-rev-name">前田 さん（支援者）</div>
+        <div class="uprof-rev-stars"><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg></div>
+      </div>
+      <div class="uprof-rev-text">いつも温かくお迎えくださり、こちらが励まされます。母娘の関係性も穏やかで素敵な方です。</div>
+    </div>
+    <div class="uprof-review">
+      <div class="uprof-review-h">
+        <div class="uprof-rev-name">井上 さん（支援者）</div>
+        <div class="uprof-rev-stars"><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg><svg class="ic ic-fill"><use href="#i-star"/></svg></div>
+      </div>
+      <div class="uprof-rev-text">明るく前向きな方で、初対面でも安心して関われました。お母様とのやり取りからも、深い愛情が伝わってきます。</div>
+    </div>
+  </div>
+  <div style="padding:0 18px 80px"><button class="btn-primary" onclick="openChat('鈴木','green','鈴')">メッセージを送る</button></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen no-nav" id="screen-settings">
+  <div class="app-header">
+    <div class="app-h-back" onclick="navTo('profile')"><svg class="ic"><use href="#i-back"/></svg>設定</div>
+  </div>
+  <div class="set-screen">
+    <div class="set-section-h">アカウント</div>
+    <div class="set-section">
+      <div class="set-item" onclick="openProfileEdit()">
+        <div class="set-icon"><svg class="ic"><use href="#i-user"/></svg></div>
+        <div class="set-label">プロフィール編集</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="openEmailChange()">
+        <div class="set-icon"><svg class="ic"><use href="#i-mail"/></svg></div>
+        <div class="set-label">メールアドレス</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="openPasswordChange()">
+        <div class="set-icon"><svg class="ic"><use href="#i-lock"/></svg></div>
+        <div class="set-label">パスワード変更</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="goScreen('verify');updateVerifyScreen()">
+        <div class="set-icon"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <div class="set-label">本人確認</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="resendVerifyEmail()">
+        <div class="set-icon"><svg class="ic"><use href="#i-send"/></svg></div>
+        <div class="set-label">確認メールを再送する</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+    </div>
+    <div class="set-section-h">通知</div>
+    <div class="set-section">
+      <div class="set-item">
+        <div class="set-icon"><svg class="ic"><use href="#i-bell"/></svg></div>
+        <div class="set-label">プッシュ通知</div>
+        <div class="set-toggle on" id="set-toggle-push" onclick="toggleSetting(this,'push')"></div>
+      </div>
+      <div class="set-item">
+        <div class="set-icon"><svg class="ic"><use href="#i-mail"/></svg></div>
+        <div class="set-label">メール通知</div>
+        <div class="set-toggle" id="set-toggle-mail" onclick="toggleSetting(this,'mail')"></div>
+      </div>
+      <div class="set-item">
+        <div class="set-icon"><svg class="ic"><use href="#i-location"/></svg></div>
+        <div class="set-label">位置情報の利用</div>
+        <div class="set-toggle on" id="set-toggle-loc" onclick="toggleSetting(this,'loc')"></div>
+      </div>
+    </div>
+    <div class="set-section-h">安全・プライバシー</div>
+    <div class="set-section">
+      <div class="set-item" onclick="openLegal('safety')">
+        <div class="set-icon"><svg class="ic"><use href="#i-heart"/></svg></div>
+        <div class="set-label">安全ガイド</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="openBlockList()">
+        <div class="set-icon"><svg class="ic"><use href="#i-lock"/></svg></div>
+        <div class="set-label">ブロックしたユーザー</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="openLegal('privacy')">
+        <div class="set-icon"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <div class="set-label">プライバシーポリシー</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="openLegal('terms')">
+        <div class="set-icon"><svg class="ic"><use href="#i-info"/></svg></div>
+        <div class="set-label">利用規約</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="openLegal('help')">
+        <div class="set-icon"><svg class="ic"><use href="#i-help"/></svg></div>
+        <div class="set-label">ヘルプセンター</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="contactSupport()">
+        <div class="set-icon"><svg class="ic"><use href="#i-mail"/></svg></div>
+        <div class="set-label">運営に問い合わせる</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+    </div>
+    <div class="set-section-h">アカウント操作</div>
+    <div class="set-section">
+      <div class="set-item" onclick="logout()">
+        <div class="set-icon" style="color:#c07880;background:linear-gradient(135deg,rgba(232,180,184,.2),rgba(232,180,184,.1))"><svg class="ic"><use href="#i-logout"/></svg></div>
+        <div class="set-label" style="color:#c07880">ログアウト</div>
+      </div>
+      <div class="set-item" onclick="openDeleteAccount()">
+        <div class="set-icon" style="color:#c07880;background:linear-gradient(135deg,rgba(232,180,184,.2),rgba(232,180,184,.1))"><svg class="ic"><use href="#i-close"/></svg></div>
+        <div class="set-label" style="color:#c07880">退会（アカウント削除）</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:.7rem;color:var(--ttl);margin-top:18px;line-height:1.8">
+      You&amp;i Space v0.2.0 — 限定実証版<br>© 2026 You&amp;i（結）
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav" id="bottom-nav" style="display:none">
+  <button class="nav-item active" data-screen="main" onclick="navTo('main')"><svg class="ni-icon ic"><use href="#i-home"/></svg><span>メイン</span></button>
+  <button class="nav-item" data-screen="msg" onclick="navTo('msg')"><svg class="ni-icon ic"><use href="#i-chat"/></svg><span>メッセージ</span></button>
+  <button class="nav-fab" onclick="navTo('post')"><svg class="ic"><use href="#i-plus"/></svg></button>
+  <button class="nav-item" data-screen="rewards" onclick="navTo('rewards')"><svg class="ni-icon ic"><use href="#i-gift"/></svg><span>＆ポイント</span></button>
+  <button class="nav-item" data-screen="profile" onclick="navTo('profile')"><svg class="ni-icon ic"><use href="#i-user"/></svg><span>マイページ</span></button>
+</div>
+
+<!-- MATCH MODAL -->
+<div class="modal" id="match-modal" onclick="closeModal(event,'match-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-h">
+      <div class="avatar md" id="mm-avatar">＿<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span></div>
+      <div style="flex:1;min-width:0">
+        <div class="modal-title" id="mm-title">—</div>
+        <div class="modal-meta" id="mm-meta">—</div>
+      </div>
+      <button class="modal-close" onclick="closeModal(null,'match-modal')"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-tags" id="mm-tags"></div>
+    <div class="modal-content" id="mm-content">—</div>
+    <div style="background:rgba(184,175,214,.06);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px">
+      <div style="font-size:.7rem;color:var(--tl);margin-bottom:4px">この方の信頼スコア</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:6px;background:rgba(184,175,214,.18);border-radius:3px;overflow:hidden"><div id="mm-score-bar" style="height:100%;width:78%;background:linear-gradient(to right,var(--lav),var(--sky))"></div></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--lav3)" id="mm-score">92</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal(null,'match-modal');navTo('uprof')">プロフィール</button>
+      <button class="btn-primary" id="mm-contact-btn">連絡する</button>
+    </div>
+  </div>
+</div>
+
+<!-- CERT MODAL -->
+<div class="modal" id="cert-modal" onclick="closeModal(event,'cert-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="modal-title">デジタル証明書</div>
+      <button class="modal-close" onclick="closeModal(null,'cert-modal')"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="cert-detail" id="cert-detail">
+      <svg class="cert-detail-illust ic" id="cd-icon"><use href="#i-medal"/></svg>
+      <div class="cert-detail-name" id="cd-name">—</div>
+      <div class="cert-detail-id" id="cd-id">—</div>
+    </div>
+    <div class="cert-info">
+      <div><b>発行日</b><span id="cd-date">—</span></div>
+      <div><b>発行元</b><span id="cd-issuer">—</span></div>
+      <div><b>所有者</b><span>田中 太郎</span></div>
+      <div><b>検証</b><span>ブロックチェーン署名済</span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="toast('証明書を共有します')">共有</button>
+      <button class="btn-primary" onclick="toast('ダウンロードを開始しました')">ダウンロード</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO MODAL -->
+<div class="modal" id="photo-modal" onclick="closeModal(event,'photo-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="modal-title">写真を追加</div>
+      <button class="modal-close" onclick="closeModal(null,'photo-modal')"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="set-section">
+      <div class="set-item" onclick="closeModal(null,'photo-modal');toast('写真の添付は実証版では準備中です')">
+        <div class="set-icon"><svg class="ic"><use href="#i-camera"/></svg></div>
+        <div class="set-label">カメラで撮影</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+      <div class="set-item" onclick="closeModal(null,'photo-modal');toast('写真の添付は実証版では準備中です')">
+        <div class="set-icon"><svg class="ic"><use href="#i-bookmark"/></svg></div>
+        <div class="set-label">ライブラリから選ぶ</div>
+        <div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 汎用コンテンツシート -->
+<div class="modal" id="sheet-modal" onclick="closeModal(event,'sheet-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-h">
+      <div style="flex:1"><div class="modal-title" id="sheet-title">—</div></div>
+      <button class="modal-close" onclick="closeModal(null,'sheet-modal')"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-content" id="sheet-content">—</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">—</div>
+
+</div>
+</div>
+
+<!-- Firebase SDK (compat / CDN・ビルド不要) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyA6EppsUrzoeXv5NIjO7bs6hnK_ctT0m84",
+    authDomain: "you-i-space.firebaseapp.com",
+    projectId: "you-i-space",
+    storageBucket: "you-i-space.firebasestorage.app",
+    messagingSenderId: "291664672141",
+    appId: "1:291664672141:web:8fcf6bca80675d819c79c4",
+    measurementId: "G-N6SSV7R6DT"
+  };
+  var fbReady=false, fbAuth=null, fbDb=null;
+  try{
+    firebase.initializeApp(firebaseConfig);
+    fbAuth=firebase.auth();
+    fbDb=firebase.firestore();
+    fbReady=true;
+  }catch(e){ console.warn('Firebase init failed', e); }
+</script>
+
+<script>
+let mapInited=false, mapInstance=null;
+let prevScreen='main';  // track previous screen for back button
+let currentProfile=null;  // ログイン中ユーザーのプロフィール（Firebase）
+
+/* ===== 実証運用の共通ヘルパー ===== */
+var MAXLEN={title:60,detail:800,area:40,name:40,org:60,bio:200,msg:500,report:500};
+function tooLong(v,key,label){
+  if((v||'').length>MAXLEN[key]){ toast(label+'は'+MAXLEN[key]+'文字以内で入力してください'); return true; }
+  return false;
+}
+/* 二重送信ガード：同じ操作を一定時間ブロック */
+var __busy={};
+function busy(key,ms){
+  if(__busy[key]) return true;
+  __busy[key]=true;
+  setTimeout(function(){__busy[key]=false;},ms||1800);
+  return false;
+}
+/* サポート窓口（メールは難読化のため文字コードで生成） */
+function supportEmail(){
+  return [121,111,117,97,110,100,105,46,121,117,105,121,117,105,64,103,109,97,105,108,46,99,111,109].map(function(c){return String.fromCharCode(c);}).join('');
+}
+function contactSupport(){
+  location.href='mailto:'+supportEmail()+'?subject='+encodeURIComponent('【You&i Space】お問い合わせ');
+}
+
+function goScreen(name){
+  const target=document.getElementById('screen-'+name);
+  if(!target) return;  // null guard
+  // remember previous active screen
+  const curActive=document.querySelector('.screen.active');
+  if(curActive) prevScreen=curActive.id.replace('screen-','');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  document.getElementById('bottom-nav').style.display='none';
+}
+function navTo(name){
+  const target=document.getElementById('screen-'+name);
+  if(!target) return;  // null guard
+  // remember previous active screen
+  const curActive=document.querySelector('.screen.active');
+  if(curActive) prevScreen=curActive.id.replace('screen-','');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  // Hide bottom-nav on no-nav screens (post, chat, notif, settings, etc.)
+  const showNav=!target.classList.contains('no-nav');
+  document.getElementById('bottom-nav').style.display=showNav?'flex':'none';
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const ni=document.querySelector('.nav-item[data-screen="'+name+'"]');
+  if(ni) ni.classList.add('active');
+  if(name==='main'){
+    // Re-init map if user is on map tab
+    const mapPanel=document.getElementById('main-panel-map');
+    if(mapPanel && mapPanel.style.display!=='none'){
+      if(!mapInited) initMap();
+      if(mapInstance) setTimeout(()=>{mapInstance.invalidateSize();updateMapPins();},120);
+    }
+  }
+}
+// ============================================
+//  ACCOUNT & AUTH
+// ============================================
+let accountType='personal';
+
+function getStoredUser(){
+  if(currentProfile) return currentProfile;
+  try{return JSON.parse(localStorage.getItem('youi_user')||'null')}catch(e){return null}
+}
+function setStoredUser(u){currentProfile=u;localStorage.setItem('youi_user',JSON.stringify(u))}
+
+function applyUserToUI(){
+  const u=getStoredUser();
+  if(!u) return;
+  const displayName=u.type==='org'?(u.orgName||u.name):u.name;
+  const shortName=u.type==='org'?(u.orgName||u.name):(u.name+' さん');
+  const initial=displayName.charAt(0);
+
+  const heroName=document.querySelector('#screen-main .main-hero-name');
+  if(heroName) heroName.textContent=shortName;
+  const profName=document.querySelector('#screen-profile .prof-name');
+  if(profName) profName.textContent=displayName;
+  const profBio=document.querySelector('#screen-profile .prof-bio');
+  if(profBio && u.bio) profBio.textContent=u.bio;
+  const profAvatar=document.querySelector('#screen-profile .avatar.xl');
+  if(profAvatar){
+    const firstNode=profAvatar.childNodes[0];
+    if(firstNode && firstNode.nodeType===3) firstNode.nodeValue=initial;
+  }
+  const roleChips=document.querySelectorAll('#screen-profile .prof-role');
+  if(u.type==='org' && roleChips.length>=2){
+    roleChips[0].textContent='団体・行政';
+    roleChips[1].textContent='公式アカウント';
+  }
+  if(u.uid){
+    window.__profileApplied=true; zeroOutNewAccount(); hideDemoContent();
+    if(u.verified) markVerifiedUI(); else if(u.verifyRequested) markVerifyPendingUI();
+    updateVerifyScreen();
+  }
+}
+
+/* 実アカウントではデモ用の投稿・支援者・メッセージを隠す（ゲストは従来どおり表示） */
+function hideDemoContent(){
+  document.querySelectorAll('.demo-only').forEach(function(e){e.style.display='none';});
+  var me=document.getElementById('msg-empty'); if(me) me.style.display='';
+  var mp=document.getElementById('map-empty'); if(mp) mp.style.display='';
+  var ne=document.getElementById('notif-empty'); if(ne) ne.style.display='';
+  var nb=document.querySelector('#screen-main .icon-btn .badge'); if(nb) nb.style.display='none';
+}
+
+/* 新規アカウントは投稿・ポイント・実績を0から表示 */
+function zeroOutNewAccount(){
+  var s=function(id,v){var el=document.getElementById(id); if(el) el.textContent=v;};
+  s('prof-trust','0'); s('prof-trust2','0'); s('prof-points','0'); s('rew-balance-num','0');
+  var sub=document.getElementById('rew-balance-sub'); if(sub) sub.textContent='獲得：0pt ／ 使用：0pt';
+  var chip=document.getElementById('prof-trust-chip'); if(chip) chip.style.display='none';
+  var badges=document.getElementById('prof-badges'); if(badges) badges.innerHTML='<span class="score-tag">これから実績を積みましょう</span>';
+  var bars=document.getElementById('prof-scorebars');
+  if(bars){ bars.querySelectorAll('.sd-bar-fill').forEach(function(b){b.style.width='0%';}); bars.querySelectorAll('.sd-bar-val').forEach(function(v){v.textContent='0';}); }
+  var act=document.getElementById('prof-activity'); if(act) act.innerHTML='<div class="sec-h"><div class="sec-h-title">最近の活動</div></div><div style="padding:20px;text-align:center;color:var(--tl);font-size:.82rem;line-height:1.8">まだ活動がありません。<br>支援したり助けを求めると、ここに記録されます。</div>';
+  var certs=document.getElementById('prof-certs'); if(certs) certs.innerHTML='<div class="sec-h"><div class="sec-h-title">デジタル証明書</div></div><div style="padding:20px;text-align:center;color:var(--tl);font-size:.82rem">まだ証明書がありません。</div>';
+  var vchip=document.getElementById('prof-verify-chip'); if(vchip){vchip.textContent='本人確認 未完了'; vchip.style.opacity='.55';}
+  var vbadge=document.getElementById('prof-verify-badge'); if(vbadge) vbadge.style.display='none';
+}
+function markVerifiedUI(){
+  var vchip=document.getElementById('prof-verify-chip'); if(vchip){vchip.textContent='本人確認済'; vchip.style.opacity='1';}
+  var vbadge=document.getElementById('prof-verify-badge'); if(vbadge) vbadge.style.display='';
+}
+function markVerifyPendingUI(){
+  var vchip=document.getElementById('prof-verify-chip'); if(vchip){vchip.textContent='本人確認 申請中'; vchip.style.opacity='.8';}
+  var vbadge=document.getElementById('prof-verify-badge'); if(vbadge) vbadge.style.display='none';
+}
+/* 本人確認は申請制：申請を記録し、運営が確認後に「確認済み」を付与する
+   （アプリが勝手に確認済みにする従来のデモ挙動は廃止） */
+function requestVerify(){
+  if(!fbReady||!fbAuth.currentUser){ toast('ゲスト（デモ）では申請できません。アカウント登録後にご利用ください'); return; }
+  var u=getStoredUser()||{};
+  if(u.verified){ toast('すでに本人確認済みです'); return; }
+  if(u.verifyRequested){ toast('申請済みです。運営からの連絡をお待ちください'); return; }
+  if(busy('verify')) return;
+  fbDb.collection('users').doc(fbAuth.currentUser.uid)
+    .update({verifyRequested:true,verifyRequestedAt:firebase.firestore.FieldValue.serverTimestamp()})
+    .then(function(){
+      if(currentProfile){currentProfile.verifyRequested=true; setStoredUser(currentProfile);}
+      markVerifyPendingUI(); updateVerifyScreen();
+      toast('申請を受け付けました。運営からメールでご連絡します');
+      setTimeout(function(){goScreen('settings');},900);
+    })
+    .catch(function(){ toast('申請できませんでした。通信環境をご確認ください'); });
+}
+function updateVerifyScreen(){
+  var st=document.getElementById('verify-status'), btn=document.getElementById('verify-request-btn');
+  if(!st||!btn) return;
+  var u=getStoredUser()||{};
+  if(!u.uid){ st.textContent='ゲスト（デモ）では本人確認は行えません。'; btn.style.display='none'; return; }
+  if(u.verified){ st.textContent='本人確認済みです。ご協力ありがとうございました。'; btn.style.display='none'; }
+  else if(u.verifyRequested){ st.textContent='申請を受け付けています。運営からの連絡をお待ちください。'; btn.style.display='none'; }
+  else { st.textContent=''; btn.style.display=''; }
+}
+/* 登録メールアドレスの確認メールを再送 */
+function resendVerifyEmail(){
+  if(!fbReady||!fbAuth.currentUser){ toast('ログインが必要です'); return; }
+  if(fbAuth.currentUser.emailVerified){ toast('メールアドレスは確認済みです'); return; }
+  if(busy('vmail',5000)) return;
+  fbAuth.currentUser.sendEmailVerification()
+    .then(function(){ toast('確認メールを再送しました。受信箱をご確認ください'); })
+    .catch(function(e){ toast(authErrMsg(e)); });
+}
+
+function selectAcctype(el,type){
+  el.parentNode.querySelectorAll('.role-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  accountType=type;
+  const orgField=document.getElementById('su-orgname-field');
+  const nameLabel=document.getElementById('su-name-label');
+  if(orgField) orgField.style.display=(type==='org'?'block':'none');
+  if(nameLabel) nameLabel.textContent=(type==='org'?'担当者名':'お名前');
+}
+
+function completeSignup(){
+  try{ sessionStorage.removeItem('youi_guest'); }catch(e){} window.__guest=false;
+  const name=document.getElementById('su-name').value.trim();
+  const email=document.getElementById('su-email').value.trim();
+  const pass=document.getElementById('su-pass').value;
+  const pass2=document.getElementById('su-pass2').value;
+  const agree=document.getElementById('su-agree').checked;
+  const orgEl=document.getElementById('su-orgname');
+  const orgName=orgEl?orgEl.value.trim():'';
+
+  if(!name){toast('お名前を入力してください');return}
+  if(tooLong(name,'name','お名前'))return;
+  if(accountType==='org' && !orgName){toast('団体名を入力してください');return}
+  if(tooLong(orgName,'org','団体名'))return;
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('正しいメールアドレスを入力してください');return}
+  if(pass.length<8){toast('パスワードは8文字以上で入力してください');return}
+  if(pass!==pass2){toast('パスワードが一致しません');return}
+  if(!agree){toast('利用規約とプライバシーポリシーへの同意が必要です');return}
+  if(busy('signup',4000))return;
+
+  const user={type:accountType,name:name,email:email,createdAt:new Date().toISOString()};
+  if(accountType==='org'){user.orgName=orgName;user.bio='公式アカウント';}else{user.bio='';}
+
+  if(!fbReady){ var le0=document.getElementById('login-email'); if(le0) le0.value=email; toast('アカウントを作成しました。ログインしてください'); setTimeout(()=>goScreen('login'),700); return; }
+
+  fbAuth.createUserWithEmailAndPassword(email,pass)
+    .then(function(cred){
+      try{ cred.user.sendEmailVerification(); }catch(e){}
+      return fbDb.collection('users').doc(cred.user.uid).set(user);
+    })
+    .then(function(){ return fbAuth.signOut(); })
+    .then(function(){
+      currentProfile=null;
+      var le=document.getElementById('login-email'); if(le) le.value=email;
+      var lp=document.getElementById('login-pass'); if(lp) lp.value='';
+      toast('確認メールをお送りしました。ログインしてご利用ください');
+      setTimeout(()=>goScreen('login'),900);
+    })
+    .catch(function(e){ toast(authErrMsg(e)); });
+}
+
+function backFromVerify(){goScreen('settings')}
+
+function login(){
+  try{ sessionStorage.removeItem('youi_guest'); }catch(e){} window.__guest=false;
+  const em=((document.getElementById('login-email')||{}).value||'').trim();
+  const pass=(document.getElementById('login-pass')||{}).value||'';
+  if(!fbReady){ navTo('main'); setTimeout(()=>toast('ようこそ、You&i Spaceへ'),300); return; }
+  if(!em||!pass){ toast('メールアドレスとパスワードを入力してください'); return; }
+  fbAuth.signInWithEmailAndPassword(em,pass).catch(function(e){ toast(authErrMsg(e)); });
+  // 成功時は onAuthStateChanged が main へ自動遷移
+}
+
+function guestDemo(){
+  // 実アカウントの痕跡（ログインセッション・localStorage・書き換え済みの画面）が
+  // ある場合は、サインアウトしてクリーンな状態で再読込 → まっさらなゲストにする
+  var hadSession=(fbReady&&fbAuth&&fbAuth.currentUser)||!!localStorage.getItem('youi_user')||window.__profileApplied;
+  if(!hadSession){
+    window.__guest=true; currentProfile=null;
+    navTo('main'); setTimeout(function(){toast('ゲストとしてデモを開始しました');},300);
+    return;
+  }
+  try{ sessionStorage.setItem('youi_guest','1'); }catch(e){}
+  localStorage.removeItem('youi_user'); currentProfile=null;
+  var done=function(){ location.reload(); };
+  if(fbReady&&fbAuth&&fbAuth.currentUser){ fbAuth.signOut().then(done).catch(done); }
+  else { done(); }
+}
+
+function resetPassword(){
+  const em=((document.getElementById('login-email')||{}).value||'').trim();
+  if(!fbReady){ toast('パスワードリセットのメールを送信しました'); return; }
+  if(!em){ toast('先にメールアドレスを入力してください'); return; }
+  fbAuth.sendPasswordResetEmail(em).then(()=>toast('パスワードリセットのメールを送信しました')).catch(e=>toast(authErrMsg(e)));
+}
+
+function authErrMsg(e){
+  var c=(e&&e.code)||'';
+  if(c==='auth/email-already-in-use') return 'このメールアドレスは既に登録されています';
+  if(c==='auth/invalid-email') return '正しいメールアドレスを入力してください';
+  if(c==='auth/weak-password') return 'パスワードは6文字以上にしてください';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential') return 'メールアドレスまたはパスワードが違います';
+  if(c==='auth/user-not-found') return 'アカウントが見つかりません';
+  if(c==='auth/too-many-requests') return '試行が多すぎます。しばらく待ってください';
+  if(c==='auth/network-request-failed') return 'ネットワークエラーが発生しました';
+  if(c==='auth/requires-recent-login') return 'セキュリティのため再ログインが必要です';
+  return (e&&e.message)||'エラーが発生しました';
+}
+
+// Main page: tab switching between list and map
+function switchMainTab(el,which){
+  el.parentNode.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('main-panel-list').style.display=(which==='list'?'':'none');
+  document.getElementById('main-panel-map').style.display=(which==='map'?'':'none');
+  if(which==='map'){
+    if(!mapInited) initMap();
+    if(mapInstance) setTimeout(()=>{mapInstance.invalidateSize();updateMapPins();},120);
+  }
+}
+
+// Post: multi-select category
+function selectCatMulti(el){el.classList.toggle('on')}
+
+// Back from other-user profile: return to where we came from
+function goBackFromUprof(){
+  const back=(prevScreen && prevScreen!=='uprof')?prevScreen:'msg';
+  if(back==='chat') goScreen('chat');
+  else navTo(back);
+}
+
+// ===== 全国対応：都道府県データ・位置（大まかな中心座標） =====
+var PREFS=["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
+var PREF_LL={"北海道":[43.06,141.35],"青森県":[40.82,140.74],"岩手県":[39.70,141.15],"宮城県":[38.27,140.87],"秋田県":[39.72,140.10],"山形県":[38.24,140.36],"福島県":[37.75,140.47],"茨城県":[36.34,140.45],"栃木県":[36.57,139.88],"群馬県":[36.39,139.06],"埼玉県":[35.86,139.65],"千葉県":[35.61,140.12],"東京都":[35.69,139.69],"神奈川県":[35.45,139.64],"新潟県":[37.90,139.02],"富山県":[36.70,137.21],"石川県":[36.59,136.63],"福井県":[36.07,136.22],"山梨県":[35.66,138.57],"長野県":[36.65,138.18],"岐阜県":[35.39,136.72],"静岡県":[34.98,138.38],"愛知県":[35.18,136.91],"三重県":[34.73,136.51],"滋賀県":[35.00,135.87],"京都府":[35.02,135.76],"大阪府":[34.69,135.52],"兵庫県":[34.69,135.18],"奈良県":[34.69,135.83],"和歌山県":[34.23,135.17],"鳥取県":[35.50,134.24],"島根県":[35.47,133.05],"岡山県":[34.66,133.93],"広島県":[34.40,132.46],"山口県":[34.19,131.47],"徳島県":[34.07,134.56],"香川県":[34.34,134.04],"愛媛県":[33.84,132.77],"高知県":[33.56,133.53],"福岡県":[33.61,130.42],"佐賀県":[33.25,130.30],"長崎県":[32.74,129.87],"熊本県":[32.79,130.74],"大分県":[33.24,131.61],"宮崎県":[31.91,131.42],"鹿児島県":[31.56,130.56],"沖縄県":[26.21,127.68]};
+
+function prefOptions(sel){
+  var o='<option value="">都道府県を選択（任意）</option>';
+  PREFS.forEach(function(p){ o+='<option value="'+p+'"'+(p===sel?' selected':'')+'>'+p+'</option>'; });
+  return o;
+}
+function initPrefSelects(){
+  var rs=document.getElementById('region-select');
+  if(rs){ var o='<option value="all">すべての地域（全国）</option>'; PREFS.forEach(function(p){o+='<option value="'+p+'">'+p+'</option>';}); rs.innerHTML=o; rs.value='all'; }
+  var ps=document.getElementById('post-pref');
+  if(ps) ps.innerHTML=prefOptions('');
+}
+
+// 投稿カテゴリ → フィルタ用トークン
+function catTokens(cats){
+  var map={'老老介護':'elder','ひとり親':'parent','ヤングケアラー':'young'};
+  var set={};
+  (cats||[]).forEach(function(c){ set[map[c]||'daily']=1; });
+  return Object.keys(set);
+}
+function firstCatToken(cats){ var t=catTokens(cats); return t.length?t[0]:'daily'; }
+function catColor(tok){ return tok==='elder'?'green':(tok==='parent'?'pink':(tok==='young'?'sky':'lav')); }
+
+// Providers list filters（全国・都道府県ベース）
+let curRegion='all', curCat='all';
+function filterRegionSelect(region){
+  curRegion=region||'all';
+  var lbl=document.getElementById('prov-region-label');
+  if(lbl) lbl.textContent=(curRegion==='all')?'すべての地域':curRegion;
+  applyProvFilters();
+}
+function filterRegion(el,region){ curRegion=region; applyProvFilters(); }  /* 旧チップ後方互換 */
+function filterCat(el,cat){
+  el.parentNode.querySelectorAll('.filter-chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  curCat=cat;
+  applyProvFilters();
+}
+function applyProvFilters(){
+  var count=0;
+  document.querySelectorAll('.prov-card').forEach(function(card){
+    var isLive=card.hasAttribute('data-live');
+    var r=card.dataset.region||'', c=card.dataset.cat||'';
+    // ライブ投稿は地域/カテゴリ未設定なら常に表示（ユーザー投稿を勝手に隠さない）
+    var matchR=(curRegion==='all'|| r===curRegion || (isLive && !r));
+    var matchC=(curCat==='all'|| c.split(' ').indexOf(curCat)>=0 || (isLive && !c));
+    if(matchR && matchC){card.style.display='';count++;}
+    else card.style.display='none';
+  });
+  document.querySelectorAll('.prov-list').forEach(function(list){
+    var visible=Array.prototype.slice.call(list.children).some(function(c){return c.style.display!=='none';});
+    var groupH=list.previousElementSibling;
+    if(groupH && groupH.classList.contains('prov-group-h')) groupH.style.display=visible?'':'none';
+    list.style.display=visible?'':'none';
+  });
+  var pc=document.getElementById('prov-count'); if(pc) pc.textContent=count;
+}
+
+// Provider detail (uses same modal as match)
+function openProvider(name,color,initial,trust,stars,reviews,region,dist,timeStatus,cat,skills){
+  const m=document.getElementById('match-modal');
+  const av=document.getElementById('mm-avatar');
+  av.innerHTML=initial+'<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span>';
+  av.className='avatar md '+color;
+  document.getElementById('mm-title').textContent=name+' さん';
+  document.getElementById('mm-meta').textContent=region+' / '+dist+' ／ '+(timeStatus==='active'?'今アクティブ':timeStatus);
+  document.getElementById('mm-content').textContent='【対応可能なサポート】\n'+skills.join('・')+'\n\n本人確認済み。これまでに'+reviews+'件の支援実績があります。';
+  const tags=document.getElementById('mm-tags');
+  tags.innerHTML='';
+  skills.forEach(sk=>{
+    const t=document.createElement('span');
+    t.className='prov-tag skill';
+    t.textContent=sk;
+    tags.appendChild(t);
+  });
+  const s=document.createElement('span');s.className='mc-stars';
+  s.innerHTML='<svg class="ic ic-fill" style="font-size:.85em"><use href="#i-star"/></svg> '+stars+' ('+reviews+'件)';
+  s.style.fontSize='.78rem';tags.appendChild(s);
+  document.getElementById('mm-score').textContent=trust;
+  document.getElementById('mm-score-bar').style.width=trust+'%';
+  document.getElementById('mm-contact-btn').onclick=function(){
+    closeModal(null,'match-modal');
+    openChat(name,color,initial);
+  };
+  m.classList.add('show');
+}
+function logout(){
+  if(fbReady&&fbAuth.currentUser){fbAuth.signOut();}
+  if(convListUnsub){convListUnsub();convListUnsub=null;}
+  if(chatMsgsUnsub){chatMsgsUnsub();chatMsgsUnsub=null;}
+  if(postsUnsub){postsUnsub();postsUnsub=null;}
+  currentConv=null; window.__convs={}; window.__blocked={}; window.__rawPosts=[]; window.__rawConvs=[];
+  try{ sessionStorage.removeItem('youi_guest'); }catch(e){} window.__guest=false;
+  currentProfile=null;localStorage.removeItem('youi_user');goScreen('login');
+}
+function togglePost(el){el.parentNode.querySelectorAll('.pt-btn').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+/* ===== マッチング掲示板（Firestore posts） ===== */
+function submitPost(){
+  var typeBtn=document.querySelector('#screen-post .pt-btn.on');
+  var type=(typeBtn && typeBtn.textContent.indexOf('助け')>=0)?'receive':'provide';
+  var title=((document.getElementById('post-title')||{}).value||'').trim();
+  var detail=((document.getElementById('post-detail')||{}).value||'').trim();
+  var cats=[].map.call(document.querySelectorAll('#screen-post .cat-opt.on'),function(e){return e.textContent.trim();});
+  var pref=((document.getElementById('post-pref')||{}).value||'');
+  var area=((document.getElementById('post-area')||{}).value||'').trim();
+  if(!title){toast('タイトルを入力してください');return}
+  if(tooLong(title,'title','タイトル'))return;
+  if(tooLong(detail,'detail','詳細'))return;
+  if(tooLong(area,'area','エリア'))return;
+  if(!fbReady||!fbAuth.currentUser){toast('投稿にはログインが必要です');return}
+  if(busy('post',3000))return;
+  var u=getStoredUser()||{};
+  var post={type:type,title:title,detail:detail,categories:cats,pref:pref,area:area,uid:fbAuth.currentUser.uid,
+    authorName:((u.type==='org'?(u.orgName||u.name):u.name)||'利用者').slice(0,60),
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+  fbDb.collection('posts').add(post).then(function(){
+    var t=document.getElementById('post-title'); if(t)t.value='';
+    var d=document.getElementById('post-detail'); if(d)d.value='';
+    var pa=document.getElementById('post-area'); if(pa)pa.value='';
+    var pp=document.getElementById('post-pref'); if(pp)pp.value='';
+    toast('投稿しました。マッチングを開始します');
+    setTimeout(()=>navTo('main'),700);
+  }).catch(function(e){toast(authErrMsg(e));});
+}
+
+var postsUnsub=null;
+function subscribePosts(){
+  if(!fbReady||postsUnsub) return;
+  postsUnsub=fbDb.collection('posts').orderBy('createdAt','desc').limit(50).onSnapshot(function(snap){
+    var raw=[];
+    snap.forEach(function(doc){ var p=doc.data(); p.id=doc.id; raw.push(p); });
+    window.__rawPosts=raw;
+    renderLivePosts();
+  },function(err){ console.warn('posts listen error',err);
+    var el=document.getElementById('live-posts'); if(el&&(err.code==='permission-denied')) el.innerHTML='<div style="padding:16px;text-align:center;color:var(--tl);font-size:.78rem">投稿の表示にはログインが必要です。</div>';
+  });
+}
+/* 掲示板を描画（ブロック中ユーザーの投稿は除外）。ブロック直後の再描画にも使う */
+function renderLivePosts(){
+  var el=document.getElementById('live-posts'); if(!el) return;
+  var lc=document.getElementById('live-count');
+  var items=(window.__rawPosts||[]).filter(function(p){ return !(p.uid&&isBlocked(p.uid)); });
+  window.__posts={};
+  if(!items.length){
+    el.innerHTML='<div style="padding:16px;text-align:center;color:var(--tl);font-size:.8rem;line-height:1.7">まだ投稿がありません。<br>右下の＋から最初の投稿をしてみましょう。</div>';
+    if(lc)lc.textContent='0';
+    if(mapInited) updateMapPins();
+    return;
+  }
+  var html='';
+  items.forEach(function(p){ window.__posts[p.id]=p; html+=renderPostCard(p); });
+  el.innerHTML=html; if(lc) lc.textContent=String(items.length);
+  if(curRegion!=='all'||curCat!=='all') applyProvFilters();
+  if(mapInited) updateMapPins();
+}
+function renderPostCard(p){
+  var isR=p.type==='receive';
+  var color=isR?'pink':'green';
+  var initial=(p.authorName||'?').charAt(0);
+  var badge=isR
+    ?'<span style="font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(232,180,184,.25);color:#c07880">助けて</span>'
+    :'<span style="font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(168,196,176,.3);color:#5a9a6a">支援</span>';
+  var cats=(p.categories||[]).slice(0,3).map(function(c){return '<span style="font-size:.64rem;padding:2px 7px;border-radius:8px;background:rgba(184,175,214,.15);color:#7c6fa3;margin-right:4px">'+escapeHtml(c)+'</span>';}).join('');
+  var locText=[p.pref,p.area].filter(Boolean).join(' ');
+  var loc=locText?'<div style="font-size:.7rem;color:var(--lav2);margin-top:5px;display:flex;align-items:center;gap:3px"><svg class="ic" style="width:11px;height:11px"><use href="#i-location"/></svg>'+escapeHtml(locText)+'</div>':'';
+  return '<div class="prov-card" data-live="1" data-region="'+escapeHtml(p.pref||'')+'" data-cat="'+escapeHtml(catTokens(p.categories).join(' '))+'" onclick="openPostDetail(\''+p.id+'\')">'+
+    '<div class="avatar md '+color+'">'+escapeHtml(initial)+'</div>'+
+    '<div class="prov-body">'+
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+badge+'<span style="font-weight:600;font-size:.9rem">'+escapeHtml(p.title||'')+'</span></div>'+
+      (p.detail?'<div style="font-size:.76rem;color:var(--tl);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+escapeHtml(p.detail)+'</div>':'')+
+      (cats?'<div style="margin-top:6px">'+cats+'</div>':'')+
+      loc+
+      '<div style="font-size:.7rem;color:var(--tl);margin-top:5px">'+escapeHtml(p.authorName||'利用者')+' ・ '+timeAgo(p.createdAt)+(isMyPost(p)?' ・ <span style="color:#7c6fa3;font-weight:600">自分の投稿</span>':'')+'</div>'+
+    '</div>'+
+  '</div>';
+}
+/* この投稿がログイン中の自分のものか */
+function isMyPost(p){ return !!(fbReady && fbAuth.currentUser && p && p.uid===fbAuth.currentUser.uid); }
+
+function openPostDetail(id){
+  var p=(window.__posts||{})[id]; if(!p) return;
+  var isR=p.type==='receive';
+  var mine=isMyPost(p);
+  var cats=(p.categories||[]).map(function(c){return '<span style="font-size:.7rem;padding:3px 9px;border-radius:9px;background:rgba(184,175,214,.15);color:#7c6fa3;margin-right:5px">'+escapeHtml(c)+'</span>';}).join('');
+  var actions;
+  if(mine){
+    actions='<div style="display:flex;gap:10px">'+
+      '<button class="btn-secondary" style="flex:1" onclick="editPost(\''+id+'\')">編集する</button>'+
+      '<button class="btn-primary" style="flex:1;background:linear-gradient(135deg,#e8b4b8,#d99aa0);box-shadow:0 6px 20px rgba(232,180,184,.4)" onclick="confirmDeletePost(\''+id+'\')">削除する</button>'+
+    '</div>';
+  }else if(fbReady && fbAuth.currentUser){
+    actions='<button class="btn-primary" onclick="messageFromPost(\''+id+'\')">メッセージを送る</button>'+
+      '<div style="text-align:center;margin-top:12px"><button class="btn-link" style="color:#c07880;font-size:.76rem" onclick="openReport(\'post\',\''+id+'\',\''+escapeHtml(p.uid||'')+'\',\'この投稿\')">この投稿を通報する</button></div>';
+  }else{
+    actions='<button class="btn-primary" onclick="closeSheet();navTo(\'msg\')">メッセージを送る</button>';
+  }
+  var locText=[p.pref,p.area].filter(Boolean).join(' ');
+  var loc=locText?'<div style="font-size:.82rem;color:var(--lav2);margin-bottom:12px;display:flex;align-items:center;gap:4px"><svg class="ic" style="width:13px;height:13px"><use href="#i-location"/></svg>'+escapeHtml(locText)+'</div>':'';
+  openSheet(isR?'助けてほしい':'支援したい',
+    '<div style="font-weight:600;font-size:1.02rem;margin-bottom:8px">'+escapeHtml(p.title||'')+'</div>'+
+    (p.detail?'<div style="font-size:.86rem;color:var(--ink);line-height:1.85;margin-bottom:12px">'+escapeHtml(p.detail)+'</div>':'')+
+    (cats?'<div style="margin-bottom:12px">'+cats+'</div>':'')+
+    loc+
+    '<div style="font-size:.78rem;color:var(--tl);margin-bottom:16px">'+escapeHtml(p.authorName||'利用者')+' ・ '+timeAgo(p.createdAt)+(mine?' ・ <span style="color:#7c6fa3;font-weight:600">自分の投稿</span>':'')+'</div>'+
+    actions);
+}
+
+/* 投稿から相手に実メッセージを送る */
+function messageFromPost(id){
+  var p=(window.__posts||{})[id]; if(!p) return;
+  closeSheet();
+  openConversation(p.uid,p.authorName||'利用者',colorForUid(p.uid));
+}
+
+/* 自分の投稿一覧（管理シート） */
+function openMyPosts(){
+  if(!fbReady||!fbAuth.currentUser){ toast('投稿の管理にはログインが必要です'); return; }
+  var me=fbAuth.currentUser.uid;
+  var all=window.__posts||{};
+  var mine=Object.keys(all).map(function(k){return all[k];}).filter(function(p){return p.uid===me;});
+  mine.sort(function(a,b){
+    var ta=(a.createdAt&&a.createdAt.toDate)?a.createdAt.toDate().getTime():0;
+    var tb=(b.createdAt&&b.createdAt.toDate)?b.createdAt.toDate().getTime():0;
+    return tb-ta;
+  });
+  var body;
+  if(!mine.length){
+    body='<div style="padding:24px;text-align:center;color:var(--tl);font-size:.85rem;line-height:1.8">まだ投稿がありません。<br>右下の＋ボタンから支援・受援を投稿できます。</div>';
+  }else{
+    body=mine.map(function(p){
+      var isR=p.type==='receive';
+      var badge=isR
+        ?'<span style="font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(232,180,184,.25);color:#c07880">助けて</span>'
+        :'<span style="font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(168,196,176,.3);color:#5a9a6a">支援</span>';
+      return '<div style="padding:12px 0;border-bottom:1px solid rgba(184,175,214,.15)">'+
+        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap">'+badge+'<span style="font-weight:600;font-size:.9rem">'+escapeHtml(p.title||'')+'</span></div>'+
+        (p.detail?'<div style="font-size:.76rem;color:var(--tl);line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+escapeHtml(p.detail)+'</div>':'')+
+        '<div style="font-size:.68rem;color:var(--tl);margin-bottom:8px">'+timeAgo(p.createdAt)+'</div>'+
+        '<div style="display:flex;gap:8px">'+
+          '<button class="btn-secondary" style="flex:1;padding:8px;font-size:.8rem" onclick="editPost(\''+p.id+'\')">編集</button>'+
+          '<button class="btn-primary" style="flex:1;padding:8px;font-size:.8rem;background:linear-gradient(135deg,#e8b4b8,#d99aa0);box-shadow:none" onclick="confirmDeletePost(\''+p.id+'\')">削除</button>'+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }
+  openSheet('自分の投稿',body);
+}
+
+/* 投稿の編集 */
+var editType='provide';
+function editPost(id){
+  var p=(window.__posts||{})[id]; if(!p) return;
+  var isR=p.type==='receive';
+  editType=p.type||'provide';
+  openSheet('投稿を編集',
+    '<div class="post-toggle" style="margin-bottom:16px">'+
+      '<button type="button" class="pt-btn'+(!isR?' on':'')+'" onclick="setEditType(this,\'provide\')">支援したい</button>'+
+      '<button type="button" class="pt-btn'+(isR?' on':'')+'" onclick="setEditType(this,\'receive\')">助けを求める</button>'+
+    '</div>'+
+    '<div class="input-group"><label class="input-label">タイトル</label><input id="ep-title" class="input" value="'+escapeHtml(p.title||'')+'"></div>'+
+    '<div class="input-group"><label class="input-label">地域（都道府県）</label><select id="ep-pref" class="input">'+prefOptions(p.pref||'')+'</select></div>'+
+    '<div class="input-group"><label class="input-label">市区町村・エリア（任意）</label><input id="ep-area" class="input" value="'+escapeHtml(p.area||'')+'" placeholder="例：高槻市 ○○駅周辺"></div>'+
+    '<div class="input-group"><label class="input-label">詳細</label><textarea id="ep-detail" class="input" rows="4" style="resize:vertical;font-family:inherit">'+escapeHtml(p.detail||'')+'</textarea></div>'+
+    '<button class="btn-primary" onclick="saveEditPost(\''+id+'\')">保存する</button>');
+}
+function setEditType(el,t){ el.parentNode.querySelectorAll('.pt-btn').forEach(function(b){b.classList.remove('on');}); el.classList.add('on'); editType=t; }
+function saveEditPost(id){
+  var title=((document.getElementById('ep-title')||{}).value||'').trim();
+  var detail=((document.getElementById('ep-detail')||{}).value||'').trim();
+  var pref=((document.getElementById('ep-pref')||{}).value||'');
+  var area=((document.getElementById('ep-area')||{}).value||'').trim();
+  if(!title){toast('タイトルを入力してください');return;}
+  if(tooLong(title,'title','タイトル'))return;
+  if(tooLong(detail,'detail','詳細'))return;
+  if(tooLong(area,'area','エリア'))return;
+  if(!fbReady||!fbAuth.currentUser){toast('ログインが必要です');return;}
+  if(busy('editpost',3000))return;
+  fbDb.collection('posts').doc(id).update({type:editType,title:title,detail:detail,pref:pref,area:area})
+    .then(function(){ closeSheet(); toast('投稿を更新しました'); })
+    .catch(function(e){ console.warn('update post fail',e); toast('更新できませんでした'); });
+}
+
+/* 投稿の削除（確認つき） */
+function confirmDeletePost(id){
+  openSheet('投稿を削除',
+    '<p style="font-size:.9rem;color:var(--ink);line-height:1.85;margin-bottom:18px">この投稿を削除しますか？<br>一度削除すると元に戻せません。</p>'+
+    '<div style="display:flex;gap:10px">'+
+      '<button class="btn-secondary" style="flex:1" onclick="closeSheet()">キャンセル</button>'+
+      '<button class="btn-primary" style="flex:1;background:linear-gradient(135deg,#e8b4b8,#d99aa0);box-shadow:0 6px 20px rgba(232,180,184,.4)" onclick="doDeletePost(\''+id+'\')">削除する</button>'+
+    '</div>');
+}
+function doDeletePost(id){
+  if(!fbReady||!fbAuth.currentUser){toast('ログインが必要です');return;}
+  fbDb.collection('posts').doc(id).delete()
+    .then(function(){ if(window.__posts)delete window.__posts[id]; closeSheet(); toast('投稿を削除しました'); })
+    .catch(function(e){ console.warn('delete post fail',e); toast('削除できませんでした'); });
+}
+function timeAgo(ts){
+  if(!ts||!ts.toDate) return 'たった今';
+  var s=(Date.now()-ts.toDate().getTime())/1000;
+  if(s<60) return 'たった今';
+  if(s<3600) return Math.floor(s/60)+'分前';
+  if(s<86400) return Math.floor(s/3600)+'時間前';
+  return Math.floor(s/86400)+'日前';
+}
+function toggleFilter(el){el.parentNode.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('on'));el.classList.add('on')}
+function rewTab(el,key){
+  el.parentNode.querySelectorAll('.rew-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  ['coupon','donate','service','cert'].forEach(k=>{
+    const g=document.getElementById('rew-'+k);
+    if(g) g.style.display=(k===key?'grid':'none');
+  });
+}
+function redeem(name,pt){
+  // 実アカウント：実証期間中の交換は未提供（誤解を招く偽の成功表示はしない）
+  if(currentProfile&&currentProfile.uid){ toast('＆ポイントの交換は実証期間中は準備中です'); return; }
+  toast(name+' を '+pt+'＆pt で引き換えました（デモ）');
+}
+function cpLike(el){
+  const span=el.querySelector('span');
+  if(!el.classList.contains('liked')){
+    el.classList.add('liked');
+    span.textContent=(parseInt(span.textContent)||0)+1;
+  } else {
+    el.classList.remove('liked');
+    span.textContent=Math.max(0,(parseInt(span.textContent)||0)-1);
+  }
+}
+function markAllRead(){
+  document.querySelectorAll('.notif-item.unread').forEach(n=>n.classList.remove('unread'));
+  toast('すべて既読にしました');
+}
+
+function openMatch(initial,cat,content,dist,stars,meta,score){
+  const m=document.getElementById('match-modal');
+  const av=document.getElementById('mm-avatar');
+  av.innerHTML=initial+'<span class="v"><svg class="ic" style="font-size:.6rem"><use href="#i-check"/></svg></span>';
+  av.className='avatar md';
+  if(cat==='elder') av.classList.add('green');
+  if(cat==='parent') av.classList.add('pink');
+  if(cat==='young') av.classList.add('sky');
+  document.getElementById('mm-title').textContent=initial+' さん';
+  document.getElementById('mm-meta').textContent=dist+' ／ '+meta;
+  document.getElementById('mm-content').textContent=content;
+  const tagMap={elder:['老老介護','cat-elder'],parent:['ひとり親','cat-parent'],young:['ヤングケアラー','cat-young']};
+  const tags=document.getElementById('mm-tags');
+  tags.innerHTML='';
+  if(tagMap[cat]){
+    const t=document.createElement('span');t.className='mc-cat '+tagMap[cat][1];t.textContent=tagMap[cat][0];tags.appendChild(t);
+  }
+  const s=document.createElement('span');s.className='mc-stars';
+  s.innerHTML=stars==='—'?'新規メンバー':'<svg class="ic ic-fill" style="font-size:.85em"><use href="#i-star"/></svg> '+stars;
+  s.style.fontSize='.78rem';tags.appendChild(s);
+  document.getElementById('mm-score').textContent=score;
+  document.getElementById('mm-score-bar').style.width=score+'%';
+  const color=cat==='elder'?'green':(cat==='parent'?'pink':'sky');
+  document.getElementById('mm-contact-btn').onclick=function(){
+    closeModal(null,'match-modal');
+    openChat(initial,color,initial.charAt(0));
+  };
+  m.classList.add('show');
+}
+function closeModal(e,id){
+  if(e&&e.target!==e.currentTarget)return;
+  document.getElementById(id).classList.remove('show');
+}
+
+/* ============================================
+   メッセージ（Firestore・実データ）
+   - conversations/{cid}                : {participants:[uidA,uidB], names:{}, lastMessage, lastSender, updatedAt}
+   - conversations/{cid}/messages/{mid} : {senderId, text, createdAt}
+   cid は2人のuidをソートして連結（同じ相手なら常に同じスレッド）
+   ============================================ */
+var currentConv=null;     // 実会話 {id, otherUid, otherName, color}
+var chatMsgsUnsub=null;   // 現在のチャットの購読解除
+var convListUnsub=null;   // 会話一覧の購読解除
+
+function convIdFor(a,b){ return [a,b].sort().join('_'); }
+function colorForUid(uid){
+  var cs=['lav','green','pink','sky','gold'], n=0, s=uid||'';
+  for(var i=0;i<s.length;i++) n+=s.charCodeAt(i);
+  return cs[n%cs.length];
+}
+function chatTime(ts){
+  if(!ts||!ts.toDate) return '今';
+  var d=ts.toDate(), now=new Date();
+  var hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  if(d.toDateString()===now.toDateString()) return hm;
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+
+/* 相手を指定して実会話を開く（投稿の「メッセージを送る」等から） */
+function openConversation(otherUid,otherName,color){
+  if(!fbReady||!fbAuth.currentUser){ toast('メッセージのご利用にはログインが必要です'); return; }
+  var me=fbAuth.currentUser.uid;
+  if(!otherUid){ toast('相手が見つかりませんでした'); return; }
+  if(otherUid===me){ toast('自分の投稿にはメッセージを送れません'); return; }
+  if(isBlocked(otherUid)){ toast('ブロック中の相手です。設定の「ブロックしたユーザー」から解除できます'); return; }
+  color=color||colorForUid(otherUid);
+  var cid=convIdFor(me,otherUid);
+  currentConv={id:cid, otherUid:otherUid, otherName:otherName||'利用者', color:color};
+  var initial=(otherName||'?').charAt(0);
+  document.getElementById('chat-name').textContent=(otherName||'利用者')+' さん';
+  var av=document.getElementById('chat-avatar');
+  av.innerHTML=escapeHtml(initial)+'<span class="v"><svg class="ic" style="font-size:.5rem"><use href="#i-check"/></svg></span>';
+  av.className='avatar sm '+color;
+  var sb=document.getElementById('chat-safety'); if(sb) sb.style.display='';
+  var pr=document.getElementById('chat-presence'); if(pr) pr.style.display='none';
+  subscribeChatMessages(cid,initial,color);
+  goScreen('chat');
+}
+/* 会話一覧の項目から開く（uidをキーに __convs から名前・色を復元） */
+function openConvById(uid){ var c=(window.__convs||{})[uid]||{}; openConversation(uid,c.name,c.color); }
+
+/* チャットヘッダーの相手名タップ：実会話では相手名を確認（デモ時のみプロフィールへ） */
+function openChatPartner(){
+  if(currentConv && currentConv.id){ toast((currentConv.otherName||'相手')+' さんとの会話'); return; }
+  navTo('uprof');
+}
+
+/* 現在のチャットのメッセージを購読して描画 */
+function subscribeChatMessages(cid,initial,color){
+  if(chatMsgsUnsub){ chatMsgsUnsub(); chatMsgsUnsub=null; }
+  var thread=document.getElementById('chat-thread');
+  thread.innerHTML='<div style="padding:24px;text-align:center;color:var(--tl);font-size:.8rem">読み込み中…</div>';
+  var me=fbAuth.currentUser.uid;
+  chatMsgsUnsub=fbDb.collection('conversations').doc(cid).collection('messages')
+    .orderBy('createdAt','asc').limit(300).onSnapshot(function(snap){
+      if(snap.empty){
+        thread.innerHTML='<div style="padding:34px 20px;text-align:center;color:var(--tl);font-size:.82rem;line-height:1.9">まだメッセージはありません。<br>最初のメッセージを送ってみましょう。</div>';
+        return;
+      }
+      var html='';
+      snap.forEach(function(doc){
+        var m=doc.data();
+        var mine=m.senderId===me;
+        if(mine){
+          html+='<div class="bubble-wrap me"><div><div class="bubble">'+escapeHtml(m.text||'')+'</div><div class="bubble-time">'+chatTime(m.createdAt)+'</div></div></div>';
+        }else{
+          html+='<div class="bubble-wrap"><div class="avatar sm bub1 '+(color||'lav')+'">'+escapeHtml(initial||'?')+'</div><div><div class="bubble">'+escapeHtml(m.text||'')+'</div><div class="bubble-time">'+chatTime(m.createdAt)+'</div></div></div>';
+        }
+      });
+      thread.innerHTML=html;
+      thread.scrollTop=thread.scrollHeight;
+    },function(err){ console.warn('messages listen error',err);
+      thread.innerHTML='<div style="padding:24px;text-align:center;color:var(--tl);font-size:.8rem">メッセージを読み込めませんでした。</div>';
+    });
+}
+
+/* 会話一覧を購読（自分が参加している会話をリアルタイム表示） */
+function subscribeConversations(){
+  if(!fbReady||!fbAuth.currentUser||convListUnsub) return;
+  var me=fbAuth.currentUser.uid;
+  convListUnsub=fbDb.collection('conversations').where('participants','array-contains',me)
+    .onSnapshot(function(snap){
+      var items=[];
+      snap.forEach(function(doc){ var c=doc.data(); c.id=doc.id; items.push(c); });
+      window.__rawConvs=items;
+      renderConvList();
+    },function(err){ console.warn('conversations listen error',err); });
+}
+/* 会話一覧を描画（ブロック中の相手は除外）。ブロック直後の再描画にも使う */
+function renderConvList(){
+  if(!fbReady||!fbAuth.currentUser) return;
+  var me=fbAuth.currentUser.uid;
+  var list=document.getElementById('conv-list');
+  var empty=document.getElementById('msg-empty');
+  if(!list) return;
+  var items=(window.__rawConvs||[]).slice();
+  items.sort(function(a,b){
+    var ta=(a.updatedAt&&a.updatedAt.toDate)?a.updatedAt.toDate().getTime():0;
+    var tb=(b.updatedAt&&b.updatedAt.toDate)?b.updatedAt.toDate().getTime():0;
+    return tb-ta;
+  });
+  window.__convs=window.__convs||{};
+  var html='', count=0;
+  items.forEach(function(c){
+    var other=(c.participants||[]).filter(function(u){return u!==me;})[0]||'';
+    if(other&&isBlocked(other)) return;
+    var name=(c.names&&c.names[other])||'利用者';
+    var color=colorForUid(other);
+    var initial=name.charAt(0);
+    window.__convs[other]={name:name,color:color};
+    var preview=(c.lastSender===me?'あなた: ':'')+(c.lastMessage||'');
+    count++;
+    html+='<div class="msg-item" onclick="openConvById(\''+other+'\')">'+
+      '<div class="avatar md '+color+'">'+escapeHtml(initial)+'</div>'+
+      '<div class="mc-body">'+
+        '<div class="msg-row1"><div class="msg-name">'+escapeHtml(name)+' さん</div><div class="msg-time">'+chatTime(c.updatedAt)+'</div></div>'+
+        '<div class="msg-preview">'+escapeHtml(preview)+'</div>'+
+      '</div>'+
+    '</div>';
+  });
+  if(!count){ list.innerHTML=''; if(empty) empty.style.display=''; return; }
+  if(empty) empty.style.display='none';
+  list.innerHTML=html;
+}
+
+/* メッセージ検索（会話一覧を絞り込み） */
+function filterConvs(q){
+  q=(q||'').trim();
+  var list=document.getElementById('conv-list'); if(!list) return;
+  list.querySelectorAll('.msg-item').forEach(function(it){
+    it.style.display=(!q||it.textContent.indexOf(q)>=0)?'':'none';
+  });
+}
+
+/* デモ（ゲスト）用の擬似チャット。実会話ではない */
+function openChat(name,color,initial){
+  currentConv=null;
+  if(chatMsgsUnsub){ chatMsgsUnsub(); chatMsgsUnsub=null; }
+  var sb=document.getElementById('chat-safety'); if(sb) sb.style.display='none';
+  var pr=document.getElementById('chat-presence'); if(pr) pr.style.display='';
+  document.getElementById('chat-name').textContent=name+(name.includes('役所')?'':' さん');
+  const av=document.getElementById('chat-avatar');
+  av.innerHTML=initial+'<span class="v"><svg class="ic" style="font-size:.5rem"><use href="#i-check"/></svg></span>';
+  av.className='avatar sm '+color;
+  document.querySelectorAll('#chat-thread .bub1').forEach(a=>{
+    a.innerHTML=initial;
+    a.className='avatar sm bub1 '+color;
+  });
+  goScreen('chat');
+}
+
+function sendChat(){
+  const f=document.getElementById('chat-field');
+  const text=f.value.trim();
+  if(!text) return;
+  if(tooLong(text,'msg','メッセージ'))return;
+  // 実会話：Firestore に保存（相手にもリアルタイムで届く）
+  if(currentConv && currentConv.id && fbReady && fbAuth.currentUser){
+    const me=fbAuth.currentUser.uid;
+    const u=getStoredUser()||{};
+    const myName=(u.type==='org'?(u.orgName||u.name):u.name)||'利用者';
+    f.value='';
+    const cid=currentConv.id;
+    const names={}; names[me]=myName; names[currentConv.otherUid]=currentConv.otherName;
+    const convRef=fbDb.collection('conversations').doc(cid);
+    convRef.set({
+      participants:[me,currentConv.otherUid],
+      names:names,
+      lastMessage:text,
+      lastSender:me,
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true}).then(function(){
+      return convRef.collection('messages').add({
+        senderId:me, text:text,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }).catch(function(e){ console.warn('send message fail',e); toast('送信できませんでした'); });
+    return;
+  }
+  // デモ（ゲスト）：ローカルに追加するだけ
+  const thread=document.getElementById('chat-thread');
+  const div=document.createElement('div');
+  div.className='bubble-wrap me';
+  div.innerHTML='<div><div class="bubble">'+escapeHtml(text)+'</div><div class="bubble-time">今</div></div>';
+  thread.appendChild(div);
+  f.value='';
+  thread.scrollTop=thread.scrollHeight;
+}
+function escapeHtml(t){return t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
+
+/* ============================================
+   安全機能：通報・ブロック（実証運用の要）
+   - reports コレクション：運営のみがコンソールで確認（ルールで読み取り禁止）
+   - ブロック：users/{自分}.blocked（{uid:表示名} のマップ）に保存
+   ============================================ */
+var reportCtx=null;
+function openReport(targetType,targetId,targetUid,targetLabel){
+  if(!fbReady||!fbAuth.currentUser){ toast('通報にはログインが必要です'); return; }
+  reportCtx={type:targetType,id:targetId,uid:targetUid,label:targetLabel||'この内容'};
+  closeSheet();
+  openSheet('運営に通報する',
+    '<p style="font-size:.82rem;color:var(--tl);line-height:1.85;margin-bottom:14px">'+escapeHtml(reportCtx.label)+'を運営に通報します。内容は運営だけが確認し、相手には通知されません。</p>'+
+    '<div class="input-group"><label class="input-label">理由</label><select id="rp-reason" class="input">'+
+      '<option value="金銭の要求・営業や勧誘">金銭の要求・営業や勧誘</option>'+
+      '<option value="危険・不快な言動">危険・不快な言動</option>'+
+      '<option value="虚偽の内容・なりすまし">虚偽の内容・なりすまし</option>'+
+      '<option value="出会い目的などの規約違反">出会い目的などの規約違反</option>'+
+      '<option value="その他">その他</option>'+
+    '</select></div>'+
+    '<div class="input-group"><label class="input-label">詳細（任意・500文字まで）</label><textarea id="rp-detail" class="input" rows="3" maxlength="500" style="resize:vertical;font-family:inherit" placeholder="いつ・どこで・何があったかを書いていただけると、対応しやすくなります"></textarea></div>'+
+    '<button class="btn-primary" onclick="submitReport()">通報を送信する</button>');
+}
+function submitReport(){
+  if(!reportCtx){ closeSheet(); return; }
+  if(!fbReady||!fbAuth.currentUser){ toast('通報にはログインが必要です'); return; }
+  var reason=((document.getElementById('rp-reason')||{}).value||'その他');
+  var detail=((document.getElementById('rp-detail')||{}).value||'').trim();
+  if(tooLong(detail,'report','詳細'))return;
+  if(busy('report',4000))return;
+  fbDb.collection('reports').add({
+    targetType:reportCtx.type, targetId:reportCtx.id||'', targetUid:reportCtx.uid||'',
+    reason:reason, detail:detail,
+    reporterUid:fbAuth.currentUser.uid,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    reportCtx=null; closeSheet();
+    toast('通報を受け付けました。運営が確認します。ご協力ありがとうございます');
+  }).catch(function(e){ console.warn('report fail',e); toast('送信できませんでした。時間をおいてお試しください'); });
+}
+
+/* ブロック */
+function myBlocks(){ return window.__blocked||{}; }
+function isBlocked(uid){ return !!myBlocks()[uid]; }
+var blockCtx=null;
+function confirmBlock(uid,name){
+  if(!fbReady||!fbAuth.currentUser){ toast('ブロックにはログインが必要です'); return; }
+  blockCtx={uid:uid,name:name||'利用者'};
+  closeSheet();
+  openSheet('ブロックする',
+    '<p style="font-size:.88rem;color:var(--ink);line-height:1.9;margin-bottom:18px">'+escapeHtml(blockCtx.name)+' さんをブロックしますか？<br><span style="font-size:.8rem;color:var(--tl)">相手の投稿が表示されなくなり、メッセージのやりとりもできなくなります。相手に通知はされません。設定からいつでも解除できます。</span></p>'+
+    '<div style="display:flex;gap:10px">'+
+      '<button class="btn-secondary" style="flex:1" onclick="closeSheet()">キャンセル</button>'+
+      '<button class="btn-primary" style="flex:1;background:linear-gradient(135deg,#e8b4b8,#d99aa0);box-shadow:0 6px 20px rgba(232,180,184,.4)" onclick="doBlock()">ブロックする</button>'+
+    '</div>');
+}
+function doBlock(){
+  if(!blockCtx||!fbReady||!fbAuth.currentUser) return;
+  if(busy('block',3000))return;
+  var uid=blockCtx.uid, name=blockCtx.name;
+  var upd={}; upd['blocked.'+uid]=name;
+  fbDb.collection('users').doc(fbAuth.currentUser.uid).update(upd).then(function(){
+    window.__blocked=window.__blocked||{}; window.__blocked[uid]=name;
+    blockCtx=null; closeSheet();
+    if(currentConv&&currentConv.otherUid===uid){
+      if(chatMsgsUnsub){chatMsgsUnsub();chatMsgsUnsub=null;}
+      currentConv=null; navTo('msg');
+    }
+    renderLivePosts(); renderConvList();
+    toast(name+' さんをブロックしました');
+  }).catch(function(e){ console.warn('block fail',e); toast('ブロックできませんでした'); });
+}
+function unblockUser(uid){
+  if(!fbReady||!fbAuth.currentUser) return;
+  var name=(myBlocks()[uid])||'利用者';
+  var upd={}; upd['blocked.'+uid]=firebase.firestore.FieldValue.delete();
+  fbDb.collection('users').doc(fbAuth.currentUser.uid).update(upd).then(function(){
+    if(window.__blocked) delete window.__blocked[uid];
+    renderLivePosts(); renderConvList();
+    openBlockList();
+    toast(name+' さんのブロックを解除しました');
+  }).catch(function(){ toast('解除できませんでした'); });
+}
+function openBlockList(){
+  if(!fbReady||!fbAuth.currentUser){ toast('ゲスト（デモ）ではご利用いただけません'); return; }
+  var b=myBlocks(); var uids=Object.keys(b);
+  var body;
+  if(!uids.length){
+    body='<div style="padding:24px;text-align:center;color:var(--tl);font-size:.85rem;line-height:1.8">ブロック中のユーザーはいません。</div>';
+  }else{
+    body='<div class="set-section">'+uids.map(function(uid){
+      return '<div class="set-item"><div style="flex:1"><div class="set-label">'+escapeHtml(b[uid]||'利用者')+' さん</div></div>'+
+        '<button class="btn-secondary" style="width:auto;padding:7px 14px;font-size:.78rem;margin:0" onclick="unblockUser(\''+escapeHtml(uid)+'\')">解除</button></div>';
+    }).join('')+'</div>';
+  }
+  openSheet('ブロックしたユーザー',body);
+}
+
+/* チャット右上メニュー：安全ガイド・通報・ブロック */
+function openChatMenu(){
+  var real=!!(currentConv&&currentConv.id);
+  var html='<div class="set-section">'+
+    '<div class="set-item" onclick="closeSheet();openLegal(\'safety\')"><div class="set-icon"><svg class="ic"><use href="#i-heart"/></svg></div><div class="set-label">安全ガイド</div><div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div></div>';
+  if(real){
+    html+='<div class="set-item" onclick="openReport(\'user\',\'\',window.__reportUid,window.__reportName+\' さん\')"><div class="set-icon" style="color:#a59056"><svg class="ic"><use href="#i-alert"/></svg></div><div class="set-label">この相手を通報する</div><div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div></div>'+
+      '<div class="set-item" onclick="confirmBlock(window.__reportUid,window.__reportName)"><div class="set-icon" style="color:#c07880;background:linear-gradient(135deg,rgba(232,180,184,.2),rgba(232,180,184,.1))"><svg class="ic"><use href="#i-lock"/></svg></div><div class="set-label" style="color:#c07880">この相手をブロックする</div><div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div></div>';
+    window.__reportUid=currentConv.otherUid; window.__reportName=currentConv.otherName||'相手';
+  }
+  html+='</div>';
+  if(!real) html+='<p style="font-size:.74rem;color:var(--tl);margin-top:10px;line-height:1.7">デモ会話では通報・ブロックは使えません。実際の会話でご利用いただけます。</p>';
+  openSheet('チャット設定',html);
+}
+
+/* ============================================
+   退会（アカウント削除）：再認証 → 投稿・プロフィール削除 → 認証アカウント削除
+   ============================================ */
+function openDeleteAccount(){
+  if(!fbReady||!fbAuth.currentUser){ toast('ゲスト（デモ）にはアカウントがありません'); return; }
+  openSheet('退会（アカウント削除）',
+    '<p style="font-size:.86rem;color:var(--ink);line-height:1.9;margin-bottom:14px">退会すると、プロフィールとあなたの投稿はすべて削除され、元に戻せません。＆ポイント・実績も失われます。</p>'+
+    '<p style="font-size:.76rem;color:var(--tl);line-height:1.8;margin-bottom:16px">※メッセージの履歴は、相手の方の記録を守るため相手側には残ります。完全な削除をご希望の場合は、設定の「運営に問い合わせる」からご連絡ください。</p>'+
+    '<div class="input-group"><label class="input-label">確認のため、パスワードを入力してください</label><input id="da-pass" type="password" class="input" autocomplete="current-password"></div>'+
+    '<div style="display:flex;gap:10px">'+
+      '<button class="btn-secondary" style="flex:1" onclick="closeSheet()">キャンセル</button>'+
+      '<button class="btn-primary" style="flex:1;background:linear-gradient(135deg,#e8b4b8,#d99aa0);box-shadow:0 6px 20px rgba(232,180,184,.4)" onclick="deleteAccount()">退会する</button>'+
+    '</div>');
+}
+function deleteAccount(){
+  var pass=((document.getElementById('da-pass')||{}).value||'');
+  if(!pass){ toast('パスワードを入力してください'); return; }
+  if(!fbReady||!fbAuth.currentUser){ toast('ログインが必要です'); return; }
+  if(busy('delacct',6000))return;
+  var user=fbAuth.currentUser;
+  var cred=firebase.auth.EmailAuthProvider.credential(user.email,pass);
+  user.reauthenticateWithCredential(cred).then(function(){
+    // 先に購読を止めてから消す（権限エラーの警告を避ける）
+    if(convListUnsub){convListUnsub();convListUnsub=null;}
+    if(chatMsgsUnsub){chatMsgsUnsub();chatMsgsUnsub=null;}
+    if(postsUnsub){postsUnsub();postsUnsub=null;}
+    return fbDb.collection('posts').where('uid','==',user.uid).get();
+  }).then(function(snap){
+    var batch=fbDb.batch();
+    snap.forEach(function(d){ batch.delete(d.ref); });
+    batch.delete(fbDb.collection('users').doc(user.uid));
+    return batch.commit();
+  }).then(function(){
+    return user.delete();
+  }).then(function(){
+    currentConv=null; window.__convs={}; window.__blocked={}; window.__rawPosts=[]; window.__rawConvs=[];
+    currentProfile=null; localStorage.removeItem('youi_user');
+    try{ sessionStorage.removeItem('youi_guest'); }catch(e){}
+    closeSheet(); goScreen('login');
+    toast('退会が完了しました。ご利用ありがとうございました');
+  }).catch(function(e){
+    console.warn('delete account fail',e);
+    toast(authErrMsg(e));
+    // 途中で失敗した場合に備え、購読を復旧
+    if(fbReady&&fbAuth.currentUser){ subscribePosts(); subscribeConversations(); }
+  });
+}
+
+function openCert(name,date,issuer,id,style,icon){
+  const d=document.getElementById('cert-detail');
+  d.className='cert-detail '+(style||'');
+  document.getElementById('cd-icon').innerHTML='<use href="#'+icon+'"/>';
+  document.getElementById('cd-name').textContent=name;
+  document.getElementById('cd-id').textContent=id;
+  document.getElementById('cd-date').textContent=date;
+  document.getElementById('cd-issuer').textContent=issuer;
+  document.getElementById('cert-modal').classList.add('show');
+}
+function openPhotoPicker(){document.getElementById('photo-modal').classList.add('show')}
+
+/* ===== 汎用シート ＆ 各機能（旧スタブの作り込み） ===== */
+function openSheet(title,html){
+  document.getElementById('sheet-title').textContent=title;
+  document.getElementById('sheet-content').innerHTML=html;
+  document.getElementById('sheet-modal').classList.add('show');
+}
+function closeSheet(){closeModal(null,'sheet-modal')}
+
+/* プロフィール編集（実際に保存される） */
+function openProfileEdit(){
+  const u=getStoredUser()||{name:'田中 太郎',bio:'高槻市在住'};
+  openSheet('プロフィール編集',
+    '<div class="input-group"><label class="input-label">お名前</label><input id="pe-name" class="input" maxlength="40" value="'+escapeHtml(u.name||'')+'"></div>'+
+    '<div class="input-group"><label class="input-label">自己紹介 <span style="font-weight:400;color:var(--tl);font-size:.7rem">（200文字まで・住所や電話番号は書かないでください）</span></label><textarea id="pe-bio" class="input" rows="3" maxlength="200" style="resize:vertical;font-family:inherit">'+escapeHtml(u.bio||'')+'</textarea></div>'+
+    '<button class="btn-primary" onclick="saveProfileEdit()">保存する</button>');
+}
+function saveProfileEdit(){
+  const name=document.getElementById('pe-name').value.trim();
+  const bio=document.getElementById('pe-bio').value.trim();
+  if(!name){toast('お名前を入力してください');return}
+  if(tooLong(name,'name','お名前'))return;
+  if(tooLong(bio,'bio','自己紹介'))return;
+  const u=getStoredUser()||{type:'individual'};
+  u.name=name;u.bio=bio;setStoredUser(u);applyUserToUI();
+  closeSheet();toast('プロフィールを保存しました');
+  if(fbReady&&fbAuth.currentUser){fbDb.collection('users').doc(fbAuth.currentUser.uid).update({name:name,bio:bio}).catch(function(){});}
+}
+
+/* メールアドレス変更 */
+function openEmailChange(){
+  const u=getStoredUser()||{};
+  openSheet('メールアドレスの変更',
+    '<div style="font-size:.82rem;color:var(--tl);margin-bottom:12px">現在：'+escapeHtml(u.email||'未設定')+'</div>'+
+    '<div class="input-group"><label class="input-label">新しいメールアドレス</label><input id="ec-email" type="email" class="input" placeholder="example@email.com"></div>'+
+    '<button class="btn-primary" onclick="saveEmailChange()">変更する</button>');
+}
+function saveEmailChange(){
+  const v=document.getElementById('ec-email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){toast('正しいメールアドレスを入力してください');return}
+  if(fbReady&&fbAuth.currentUser){
+    var cu=fbAuth.currentUser;
+    // 新しいアドレスに確認メールを送り、リンククリックで変更を確定（乗っ取り防止）
+    if(cu.verifyBeforeUpdateEmail){
+      cu.verifyBeforeUpdateEmail(v).then(function(){closeSheet();toast('確認メールを送信しました。新しいアドレスのリンクを開くと変更が完了します');}).catch(function(e){toast(authErrMsg(e));});
+    }else{
+      cu.updateEmail(v).then(function(){var u=getStoredUser()||{};u.email=v;setStoredUser(u);closeSheet();toast('メールアドレスを変更しました');}).catch(function(e){toast(authErrMsg(e));});
+    }
+    return;
+  }
+  const u=getStoredUser()||{};u.email=v;setStoredUser(u);
+  closeSheet();toast('メールアドレスを変更しました');
+}
+
+/* パスワード変更 */
+function openPasswordChange(){
+  openSheet('パスワードの変更',
+    '<div class="input-group"><label class="input-label">現在のパスワード</label><input id="pc-old" type="password" class="input"></div>'+
+    '<div class="input-group"><label class="input-label">新しいパスワード（8文字以上）</label><input id="pc-new" type="password" class="input"></div>'+
+    '<div class="input-group"><label class="input-label">新しいパスワード（確認）</label><input id="pc-new2" type="password" class="input"></div>'+
+    '<button class="btn-primary" onclick="savePasswordChange()">変更する</button>');
+}
+function savePasswordChange(){
+  const n=document.getElementById('pc-new').value,n2=document.getElementById('pc-new2').value;
+  if(n.length<8){toast('パスワードは8文字以上で入力してください');return}
+  if(n!==n2){toast('パスワードが一致しません');return}
+  if(fbReady&&fbAuth.currentUser){
+    fbAuth.currentUser.updatePassword(n).then(function(){closeSheet();toast('パスワードを変更しました');}).catch(function(e){toast(authErrMsg(e));});
+    return;
+  }
+  closeSheet();toast('パスワードを変更しました');
+}
+
+/* 規約・ポリシー・安全ガイド・ヘルプ（限定実証版の正式文面） */
+function legalSec(h,body){return '<div style="margin-bottom:14px"><div style="font-weight:600;font-size:.85rem;color:#5d4d8c">'+h+'</div><div style="font-size:.8rem;color:var(--ink);margin-top:4px;line-height:1.9">'+body+'</div></div>'}
+function openLegal(kind){
+  if(kind==='privacy'){
+    openSheet('プライバシーポリシー',
+      '<p style="font-size:.78rem;color:var(--tl);line-height:1.8;margin-bottom:14px">You&i（結）（以下「運営」）は、You&i Space（以下「本サービス」）における個人情報を、個人情報保護法その他の法令に従い、次のとおり取り扱います。</p>'+
+      legalSec('1. 取得する情報','①お名前（ニックネーム可）・メールアドレス　②地域情報（都道府県・任意入力のエリア。番地などの詳細な住所は取得しません）　③投稿・メッセージの内容　④本人確認の申請状況（身分証の画像は保存しません）　⑤利用状況の記録（アクセス解析）')+
+      legalSec('2. 利用目的','①支援したい人と助けを求める人のマッチング　②通報への対応・不正利用の防止など安全な運営　③運営からの連絡　④サービスの改善・統計作成（個人を特定しない形に加工します）')+
+      legalSec('3. 保存先','データは Google 社のクラウドサービス（Firebase）に保存されます。データは国外のサーバーで保管されることがあります。通信は暗号化されています。')+
+      legalSec('4. 第三者提供','ご本人の同意なく第三者に提供しません。ただし、法令に基づく場合、人の生命・身体・財産の保護のために必要がある場合を除きます。')+
+      legalSec('5. 開示・訂正・削除','ご自身の情報の開示・訂正・削除は、設定の「運営に問い合わせる」からご請求ください。退会は設定の「退会」からいつでも行えます。')+
+      legalSec('6. 退会時の取り扱い','退会すると、プロフィールと投稿は削除されます。メッセージの履歴は、相手の方の記録を守るため相手側に残ることがあります。完全な削除をご希望の場合はご連絡ください。')+
+      legalSec('7. 改定','本ポリシーは必要に応じて改定します。重要な変更は本サービス上でお知らせします。')+
+      '<p style="font-size:.72rem;color:var(--tl);margin-top:16px">制定日：2026年7月7日<br>運営：You&i（結）（お問い合わせ：設定 →「運営に問い合わせる」）</p>');
+  }else if(kind==='terms'){
+    openSheet('利用規約',
+      '<p style="font-size:.78rem;color:var(--tl);line-height:1.8;margin-bottom:14px">本規約は、You&i（結）（以下「運営」）が提供する You&i Space（以下「本サービス」）の利用条件を定めるものです。登録・利用をもって、本規約に同意したものとみなします。</p>'+
+      legalSec('第1条（本サービスと実証運用）','本サービスは、地域の相互扶助を支える非営利の取り組みです。現在は<b>同意を得た限定参加者による実証運用中</b>であり、内容の変更・一時停止・終了があり得ます。')+
+      legalSec('第2条（アカウント）','①登録情報は正確に入力してください　②アカウントはひとり1つ・本人のみ利用できます　③パスワードはご自身で管理してください')+
+      legalSec('第3条（支援活動の性質）','本サービスでの支援は、利用者同士の合意にもとづく<b>無償の助け合い</b>です。運営はマッチングの場を提供するもので、個々の支援の当事者にはなりません。支援の実施にあたっては、お互いの安全と体調を最優先してください。')+
+      legalSec('第4条（禁止事項）','次の行為を禁止します。<br>・金銭の授受・貸し借り、物品の販売、報酬の要求<br>・宗教・政治・営業目的の勧誘<br>・出会い・交際を目的とする利用<br>・差別、誹謗中傷、嫌がらせ、つきまとい<br>・他人へのなりすまし、虚偽の投稿<br>・相手の個人情報を本人の同意なく集める・広める行為<br>・その他、法令や公序良俗に反する行為')+
+      legalSec('第5条（＆ポイント）','＆ポイントは感謝を見えるようにする仕組みであり、<b>金銭的価値・換金性はありません</b>。譲渡・売買はできず、実証運用の終了時に消滅することがあります。')+
+      legalSec('第6条（本人確認・通報と利用停止）','本人確認は任意ですが、安心のため推奨します。通報があった場合、運営は事実関係を確認し、投稿の削除・利用停止などの措置をとることがあります。')+
+      legalSec('第7条（免責）','利用者間のトラブルは当事者間で解決いただくことを原則とします。運営は誠実に対応しますが、法令で認められる範囲で、損害賠償の責任を負わないものとします。犯罪被害のおそれがあるときは、ためらわず警察（相談 #9110・緊急 110）へ連絡してください。')+
+      legalSec('第8条（規約の変更）','本規約は必要に応じて変更します。重要な変更は本サービス上でお知らせします。')+
+      legalSec('第9条（準拠法・管轄）','本規約は日本法に準拠し、紛争が生じた場合は大阪地方裁判所を第一審の専属的合意管轄裁判所とします。')+
+      '<p style="font-size:.72rem;color:var(--tl);margin-top:16px">制定日：2026年7月7日<br>運営：You&i（結）</p>');
+  }else if(kind==='safety'){
+    openSheet('安全ガイド',
+      '<p style="font-size:.82rem;color:var(--ink);line-height:1.9;margin-bottom:14px">You&i Space は「支える人も、支えられる」場所です。お互いが安心して関われるよう、次のことを守ってご利用ください。</p>'+
+      legalSec('はじめて会う前に','・まずはアプリ内のメッセージで、内容・日時・場所をきちんと決めましょう<br>・待ち合わせは<b>日中・人通りのある場所</b>で。初回から自宅に上がる／上げるのは避けましょう<br>・家族や身近な人に、予定（誰と・どこで・何時）を伝えておきましょう')+
+      legalSec('お金・貴重品について','・本サービスでの支援は無償です。<b>金銭の授受・貸し借りは禁止</b>されています<br>・現金・キャッシュカード・口座・暗証番号の話が出たら、その場で断り、通報してください')+
+      legalSec('個人情報について','・番地までの住所・電話番号などは、投稿には書かず、必要になってから信頼できる相手にだけ伝えましょう<br>・相手の個人情報も同じように大切に扱ってください')+
+      legalSec('困ったとき・怖いと感じたとき','・無理に続けず、その場を離れてかまいません<br>・チャット右上のメニューから<b>通報・ブロック</b>ができます<br>・犯罪の心配があるときは、警察相談専用電話 <b>#9110</b>（緊急時は110）へ<br>・体調の急変など緊急時は <b>119</b> へ')+
+      '<button class="btn-primary" style="margin-top:6px" onclick="contactSupport()">運営に相談する</button>');
+  }else{
+    openSheet('ヘルプセンター',
+      legalQA('＆ポイントとは？','支援への感謝が見えるようになるポイントです。金銭的な価値や換金性はありません。実証期間中、交換メニューは準備中です。')+
+      legalQA('マッチングの仕組みは？','「支援したい」「助けてほしい」の投稿が、地域と内容でつながります。気になる投稿を開いて「メッセージを送る」から会話を始められます。')+
+      legalQA('安全に使うには？','本人確認・通報・ブロックの仕組みがあります。はじめて会う前に「安全ガイド」をご覧ください。')+
+      legalQA('本人確認はどうやりますか？','設定 → 本人確認 から申請すると、運営からメールでご連絡します。実証期間中は、運営がおひとりずつ確認しています。')+
+      legalQA('退会したいときは？','設定 → 退会（アカウント削除）からいつでも退会できます。プロフィールと投稿は削除されます。')+
+      '<div style="display:flex;gap:10px;margin-top:6px">'+
+      '<button class="btn-secondary" style="flex:1" onclick="closeSheet();openLegal(\'safety\')">安全ガイド</button>'+
+      '<button class="btn-primary" style="flex:1" onclick="contactSupport()">運営に問い合わせる</button>'+
+      '</div>');
+  }
+}
+function legalQA(q,a){return '<div style="margin-bottom:14px"><div style="font-weight:600;font-size:.85rem;color:#5d4d8c">Q. '+escapeHtml(q)+'</div><div style="font-size:.82rem;color:var(--ink);margin-top:3px;line-height:1.8">'+escapeHtml(a)+'</div></div>'}
+
+/* コメント */
+function openComments(){
+  openSheet('コメント',
+    '<div id="cmt-list">'+cmtItem('佐藤','ありがとうございます、本当に助かりました！')+cmtItem('山田','私も近所なのでお手伝いできます。')+'</div>'+
+    '<div style="display:flex;gap:8px;margin-top:14px"><input id="cmt-in" class="input" placeholder="コメントを入力" style="flex:1;margin:0"><button class="btn-primary" style="width:auto;padding:0 18px;margin:0" onclick="addComment()">送信</button></div>');
+}
+function cmtItem(name,text){return '<div style="padding:10px 0;border-bottom:1px solid rgba(184,175,214,.15)"><div style="font-size:.78rem;font-weight:600;color:#7c6fa3">'+escapeHtml(name)+'</div><div style="font-size:.85rem;color:var(--ink);margin-top:2px">'+escapeHtml(text)+'</div></div>'}
+function addComment(){
+  const i=document.getElementById('cmt-in');const v=i.value.trim();if(!v)return;
+  document.getElementById('cmt-list').insertAdjacentHTML('beforeend',cmtItem('あなた',v));
+  i.value='';i.focus();
+}
+
+/* シェア */
+function openShare(){
+  openSheet('シェア',
+    '<div class="set-section">'+
+      shareItem('リンクをコピー','i-share','copyShareLink()')+
+      shareItem('メッセージで送る','i-comment','closeSheet();navTo(\'msg\')')+
+    '</div>');
+}
+function shareItem(label,icon,act){return '<div class="set-item" onclick="'+act+'"><div class="set-icon"><svg class="ic"><use href="#'+icon+'"/></svg></div><div class="set-label">'+label+'</div><div class="set-arrow"><svg class="ic"><use href="#i-chevron-r"/></svg></div></div>'}
+function copyShareLink(){
+  const url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){closeSheet();toast('リンクをコピーしました')},function(){closeSheet();toast('リンクをコピーしました')})}
+  else{closeSheet();toast('リンクをコピーしました')}
+}
+
+/* 履歴・実績・お気に入り */
+function openHistory(kind){
+  var isNew = currentProfile && currentProfile.uid;
+  if(kind==='support'){
+    openSheet('支援実績', isNew?emptyHist('まだ支援実績がありません。'):histList([['買い物の付き添い','2026/06/10','＋15 ＆P'],['話し相手・見守り','2026/06/03','＋10 ＆P'],['子どもの送迎','2026/05/28','＋20 ＆P']]));
+  }else if(kind==='fav'){
+    openSheet('お気に入り', isNew?emptyHist('お気に入りはまだありません。'):histList([['鈴木 みどり さん','支援者',''],['高槻ボランティアの会','団体・行政','']]));
+  }else{
+    openSheet('利用履歴', isNew?emptyHist('まだ利用履歴がありません。'):histList([['＆ポイント利用：カフェドリンク','2026/06/09','−30 ＆P'],['支援を受けた：買い物代行','2026/06/01',''],['アカウント作成','2026/05/30','']]));
+  }
+}
+function emptyHist(msg){return '<div style="padding:24px;text-align:center;color:var(--tl);font-size:.85rem;line-height:1.8">'+escapeHtml(msg)+'</div>';}
+function histList(rows){
+  return '<div class="set-section">'+rows.map(function(r){return '<div class="set-item"><div style="flex:1"><div class="set-label">'+escapeHtml(r[0])+'</div><div style="font-size:.72rem;color:var(--tl);margin-top:2px">'+escapeHtml(r[1])+'</div></div>'+(r[2]?'<div style="font-size:.78rem;font-weight:600;color:#5a9a6a">'+escapeHtml(r[2])+'</div>':'')+'</div>'}).join('')+'</div>';
+}
+
+let toastTimer=null;
+function toast(text){
+  const t=document.getElementById('toast');
+  t.textContent=text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function makeUserIcon(color,initial){
+  return L.divIcon({html:'<div class="user-marker '+(color||'lav')+'">'+initial+'</div>',className:'',iconSize:[42,42],iconAnchor:[21,21]});
+}
+// 投稿IDから決定的な微小ジッター（同一県の投稿が重ならないように）
+function jitter(id){
+  var n=0; id=id||''; for(var i=0;i<id.length;i++) n=(n*31+id.charCodeAt(i))>>>0;
+  return [((n%1000)/1000-0.5)*0.18, (((n>>>10)%1000)/1000-0.5)*0.18];
+}
+function prefLatLng(pref){ return PREF_LL[pref]||null; }
+
+var postMarkers=[];
+/* 受援（助けを求める）投稿を、大まかな都道府県の位置にマップ表示 */
+function updateMapPins(){
+  if(!mapInstance) return;
+  postMarkers.forEach(function(m){ mapInstance.removeLayer(m); });
+  postMarkers=[];
+  var posts=window.__posts||{}, bounds=[];
+  Object.keys(posts).forEach(function(k){
+    var p=posts[k];
+    if(p.type!=='receive') return;              // 受援者マップ＝助けを求める投稿
+    var ll=prefLatLng(p.pref); if(!ll) return;  // 地域未設定の投稿はピンにしない（リストには出る）
+    var j=jitter(p.id), lat=ll[0]+j[0], lng=ll[1]+j[1];
+    var tok=firstCatToken(p.categories);
+    var initial=(p.authorName||p.title||'?').charAt(0);
+    var mk=L.marker([lat,lng],{icon:makeUserIcon(catColor(tok),initial)}).addTo(mapInstance)
+      .on('click',(function(id){return function(){openPostDetail(id);};})(p.id));
+    postMarkers.push(mk); bounds.push([lat,lng]);
+  });
+  // 実アカウントのみ：投稿があれば全体が収まるようズーム、無ければ空表示
+  if(currentProfile && currentProfile.uid){
+    var me=document.getElementById('map-empty');
+    if(bounds.length){ if(me) me.style.display='none'; try{mapInstance.fitBounds(bounds,{padding:[50,50],maxZoom:11});}catch(e){} }
+    else if(me){ me.style.display=''; }
+  }
+}
+
+function initMap(){
+  if(mapInited) return;
+  mapInited=true;
+  var isGuest=!(currentProfile && currentProfile.uid);
+  // ゲストは高槻のデモ表示、実アカウントは全国表示から開始
+  var center=isGuest?[34.8485,135.6178]:[37.5,137.0], zoom=isGuest?15:5;
+  mapInstance=L.map('leaflet-map',{zoomControl:false,attributionControl:true}).setView(center,zoom);
+  // 国土地理院（GSI）淡色地図タイル：日本語ラベル対応
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{
+    attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',
+    maxZoom:18,minZoom:4
+  }).addTo(mapInstance);
+
+  const meIcon=L.divIcon({html:'<div class="me-marker"></div>',className:'',iconSize:[22,22],iconAnchor:[11,11]});
+
+  const markers=[
+    {lat:34.8495,lng:135.6135,c:'green',i:'鈴',n:'鈴木',cat:'elder',t:'高齢の母の通院付き添いを週1でお願いしたいです。',d:'1.2km',s:'5.0',m:'スコア92',sc:92},
+    {lat:34.8460,lng:135.6210,c:'pink', i:'佐',n:'佐藤',cat:'parent',t:'上の子の保育園お迎えを15時に1時間だけお願いしたいです。',d:'0.8km',s:'4.8',m:'ひとり親',sc:86},
+    {lat:34.8530,lng:135.6250,c:'sky',  i:'山',n:'山田',cat:'young', t:'試験前だけ夕食準備を手伝ってもらえる方を探しています。',d:'2.1km',s:'—',m:'ヤングケアラー',sc:74},
+    {lat:34.8420,lng:135.6300,c:'green',i:'木',n:'木村',cat:'elder', t:'夫の通院に同行できる方を探しています。',d:'3.4km',s:'4.9',m:'スコア88',sc:88},
+    {lat:34.8520,lng:135.6080,c:'pink', i:'林',n:'林',  cat:'parent',t:'子の食事準備を週2でお願いします。',d:'1.8km',s:'5.0',m:'ひとり親',sc:91},
+  ];
+  // デモのピン・現在地はゲスト時のみ表示（実アカウントでは実投稿ピンのみ）
+  if(isGuest){
+    markers.forEach(m=>{
+      L.marker([m.lat,m.lng],{icon:makeUserIcon(m.c,m.i)}).addTo(mapInstance)
+        .on('click',()=>openMatch(m.n,m.cat,m.t,m.d,m.s,m.m,m.sc));
+    });
+    L.marker([34.8485,135.6178],{icon:meIcon}).addTo(mapInstance);
+  }
+  updateMapPins();
+}
+function centerMap(){if(mapInstance){mapInstance.setView([34.8485,135.6178],14);toast('現在地に戻りました')}}
+
+/* 都道府県セレクト（地域フィルター・投稿フォーム）を全国対応で生成 */
+initPrefSelects();
+
+/* ===== 通知などの設定トグル（端末に保存） ===== */
+function toggleSetting(el,key){
+  el.classList.toggle('on');
+  try{ localStorage.setItem('youi_set_'+key, el.classList.contains('on')?'1':'0'); }catch(e){}
+}
+(function initSettingToggles(){
+  [['push','set-toggle-push','1'],['mail','set-toggle-mail','0'],['loc','set-toggle-loc','1']].forEach(function(s){
+    var el=document.getElementById(s[1]); if(!el) return;
+    var v; try{ v=localStorage.getItem('youi_set_'+s[0]); }catch(e){ v=null; }
+    if(v===null) v=s[2];
+    el.classList.toggle('on', v==='1');
+  });
+})();
+
+/* ===== Firebase 認証状態の監視（ログイン保持・自動遷移） ===== */
+function isGuestMode(){ try{ return sessionStorage.getItem('youi_guest')==='1'; }catch(e){ return false; } }
+if(fbReady){
+  fbAuth.onAuthStateChanged(function(user){
+    if(!user) return;
+    // ゲストモード中に古いログインセッションが残っていたら、必ずサインアウトしてゲストを優先
+    if(isGuestMode()){ fbAuth.signOut(); return; }
+    window.__guest=false;
+    fbDb.collection('users').doc(user.uid).get().then(function(doc){
+      var p = doc.exists ? doc.data() : {type:'individual',name:(user.email||'利用者'),bio:''};
+      p.email=user.email; p.uid=user.uid; setStoredUser(p);
+      // ブロックリストを復元してから購読（投稿・会話の描画で除外に使う）
+      window.__blocked=(p.blocked&&typeof p.blocked==='object')?p.blocked:{};
+      subscribePosts();
+      subscribeConversations();
+      if(typeof applyUserToUI==='function') applyUserToUI();
+      var active=document.querySelector('.screen.active');
+      if(active && active.id==='screen-login'){
+        navTo('main');
+        setTimeout(function(){toast('ようこそ、You&i Spaceへ');},300);
+        if(user.emailVerified===false){ setTimeout(function(){toast('メールアドレスの確認が未完了です。設定から再送できます');},2900); }
+      }
+    }).catch(function(){ subscribePosts(); subscribeConversations(); });
+  });
+}
+
+/* ゲストモードで再読込された場合：クリーンな状態でデモのメイン画面へ */
+if(isGuestMode()){
+  window.__guest=true; currentProfile=null;
+  navTo('main');
+  setTimeout(function(){toast('ゲストとしてデモを開始しました');},400);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* =========================================================================
+   Avatar — 出典: docs/reference/design.html
+   サイズ: .sm / .md / .lg / .xl
+   カラー: 既定（lav→sky）/ .green / .pink / .sky / .gray
+   バッジ: .v = 本人確認済み（§4.2 認証バッジ）, .online-dot = オンライン状態
+   実装メモ: avatar_url があれば背景画像、無ければ頭文字＋グラデ背景（現デザイン）。
+   ========================================================================= */
+
+.avatar{border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--sky));display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;color:#fff;font-weight:500;position:relative;flex-shrink:0}
+.avatar.sm{width:34px;height:34px;font-size:.85rem}
+.avatar.md{width:46px;height:46px;font-size:1.05rem}
+.avatar.lg{width:64px;height:64px;font-size:1.5rem}
+.avatar.xl{width:84px;height:84px;font-size:2rem;border:3px solid #fff;box-shadow:0 8px 24px rgba(184,175,214,.3)}
+.avatar.green{background:linear-gradient(135deg,var(--sage),var(--gold))}
+.avatar.pink{background:linear-gradient(135deg,var(--blush),var(--lav))}
+.avatar.sky{background:linear-gradient(135deg,var(--sky),var(--lav2))}
+.avatar.gray{background:linear-gradient(135deg,#a0a8c0,#7a82a0)}
+
+/* 本人確認済みバッジ */
+.avatar .v{position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:var(--sage2);border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff}
+.avatar.lg .v,.avatar.xl .v{width:24px;height:24px;border-width:2.5px}
+.avatar.sm .v{width:14px;height:14px;border-width:1.5px}
+
+/* オンライン状態ドット */
+.avatar .online-dot{position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;border-radius:50%;background:var(--sage2);border:2.5px solid #fff;box-shadow:0 0 0 1px rgba(168,196,176,.2)}
+.avatar.md .online-dot{width:14px;height:14px}
+.avatar .online-dot.yellow{background:#e8c87a}
+.avatar .online-dot.offline{background:#c0c4cc}

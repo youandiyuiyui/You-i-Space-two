@@ -1,0 +1,57 @@
+/* =========================================================================
+   Forms & Inputs — 出典: docs/reference/design.html
+   - 汎用入力: .input / .input-label / .input-group（ログイン・設定などで共通利用）
+   - 投稿フォーム: .post-*（§4.3 投稿作成）
+   - カテゴリ選択: .cat-pick / .cat-opt（§4.3 カテゴリ複数選択、支援/受援で出し分け）
+   - 写真アップロード: .photo-upload（§4.3 写真添付）
+   - 検索バー: .prov-search / .msg-search
+   - トグルスイッチ: .set-toggle（設定のON/OFF）
+   ========================================================================= */
+
+/* --- 汎用入力 --- */
+.input-group{margin-bottom:14px;text-align:left}
+.input-label{display:block;font-size:.7rem;letter-spacing:.05em;color:var(--tl);margin-bottom:7px}
+.input{width:100%;padding:13px 15px;border:1px solid rgba(184,175,214,.3);border-radius:12px;background:rgba(255,255,255,.8);font-family:inherit;font-size:.88rem;color:var(--ink);transition:all .2s}
+.input:focus{outline:none;border-color:var(--lav);background:#fff;box-shadow:0 0 0 3px rgba(184,175,214,.15)}
+
+/* --- 投稿フォーム --- */
+.post-screen{padding:20px 18px}
+.post-toggle{display:flex;background:rgba(184,175,214,.1);border-radius:14px;padding:4px;margin-bottom:24px}
+.pt-btn{flex:1;padding:11px 8px;border:none;background:transparent;border-radius:10px;font-family:inherit;font-size:.83rem;color:var(--tl);cursor:pointer;font-weight:500;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pt-btn.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.post-field{margin-bottom:18px}
+.post-label{font-size:.78rem;color:var(--ink);margin-bottom:8px;display:block;font-weight:500}
+.post-input,.post-textarea{width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-family:inherit;font-size:.86rem;color:var(--ink);resize:none}
+.post-input:focus,.post-textarea:focus{outline:none;border-color:var(--lav)}
+.post-textarea{min-height:90px;line-height:1.8}
+
+/* --- カテゴリ選択 --- */
+.cat-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cat-pick-3{grid-template-columns:repeat(3,1fr);gap:8px}
+.cat-pick-3 .cat-opt{padding:13px 6px;font-size:.74rem;gap:5px}
+.cat-pick-3 .cat-illust{width:22px;height:22px}
+.cat-opt{padding:14px 10px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-size:.82rem;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cat-opt.on{border-color:var(--lav);background:rgba(184,175,214,.06);color:var(--lav3);font-weight:500}
+.cat-illust{width:24px;height:24px;color:var(--lav2)}
+.cat-opt.on .cat-illust{color:var(--lav3)}
+
+/* --- 写真アップロード --- */
+.photo-upload{border:2px dashed rgba(184,175,214,.4);border-radius:12px;padding:24px;text-align:center;background:var(--card);cursor:pointer}
+.photo-upload:hover{border-color:var(--lav);background:rgba(184,175,214,.04)}
+.photo-upload .ic{font-size:1.6rem;color:var(--lav2);margin-bottom:6px}
+.photo-upload-text{font-size:.78rem;color:var(--tl);line-height:1.7}
+.photo-upload-text small{opacity:.7;font-size:.72rem}
+
+/* --- 検索バー（支援者リスト / メッセージ一覧で共通の見た目） --- */
+.prov-search{margin:0 18px 12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.prov-search input{flex:1;border:none;outline:none;font-size:.85rem;background:none;font-family:inherit}
+.prov-search .ic{color:var(--tl)}
+.msg-search{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.msg-search input{flex:1;border:none;outline:none;font-size:.85rem;background:none;font-family:inherit}
+.msg-search .ic{color:var(--tl)}
+
+/* --- トグルスイッチ（設定） --- */
+.set-toggle{width:42px;height:24px;border-radius:14px;background:#dadada;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.set-toggle.on{background:linear-gradient(135deg,var(--lav),var(--sky))}
+.set-toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.set-toggle.on::after{transform:translateX(18px)}

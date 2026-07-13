@@ -1,0 +1,49 @@
+/* =========================================================================
+   Reference only — MVPスコープ外の視覚（出典: docs/reference/design.html）
+   plan.md §10「含まない」に該当。MVPでは実装しない。将来拡張(§11)の見た目参考として保存。
+   - 地図: .map-*（高度な位置精度・近接検索・距離表示はMVP対象外。
+           MVPの絞り込みは prefecture / city ベース。Leafletはモックアップ専用）
+   - ＆ポイント/報酬交換: .rew-*（ポイント交換・スコア加点はMVP対象外。
+           MVPの信頼スコア/＆ポイントは読み取り専用の派生値のみ）
+   ========================================================================= */
+
+/* --- 地図（参考・MVP対象外） --- */
+.map-screen{padding:0;background:var(--bg)}
+.map-container{position:relative;height:55vh;min-height:340px;overflow:hidden}
+#leaflet-map{width:100%;height:100%;background:#e8eef0}
+.map-search{position:absolute;top:14px;left:14px;right:14px;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-radius:14px;padding:11px 14px;box-shadow:0 4px 16px rgba(0,0,0,.1);display:flex;align-items:center;gap:10px}
+.map-search input{flex:1;background:none;border:none;outline:none;font-size:.85rem;color:var(--ink);font-family:inherit}
+.map-search .ic{color:var(--tl)}
+.map-filter{position:absolute;top:68px;left:14px;right:14px;display:flex;gap:6px;z-index:500;overflow-x:auto;scrollbar-width:none}
+.map-filter::-webkit-scrollbar{display:none}
+.user-marker{width:42px;height:42px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;color:#fff;font-size:.95rem;font-weight:500;background:linear-gradient(135deg,var(--lav),var(--sky))}
+.user-marker.green{background:linear-gradient(135deg,var(--sage),var(--gold))}
+.user-marker.pink{background:linear-gradient(135deg,var(--blush),var(--lav))}
+.user-marker.sky{background:linear-gradient(135deg,var(--sky),var(--lav2))}
+.me-marker{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--sky));border:3px solid #fff;box-shadow:0 0 0 4px rgba(184,175,214,.35),0 4px 12px rgba(0,0,0,.2)}
+.map-list{padding:16px 18px 24px;background:var(--bg)}
+.map-list-h{font-size:.76rem;color:var(--tl);margin-bottom:12px;letter-spacing:.04em}
+.map-list-h b{color:var(--ink);font-weight:600}
+
+/* --- ＆ポイント/報酬交換（参考・MVP対象外） --- */
+.rewards-screen{padding:18px}
+.rew-balance{margin-bottom:20px;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,#fceea8,#e8c87a,#d9a55c);color:#5c4520;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(200,168,90,.25)}
+.rew-balance::after{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%);border-radius:50%}
+.rew-balance-lbl{font-size:.66rem;letter-spacing:.18em;font-weight:500;opacity:.75}
+.rew-balance-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1;margin-top:2px;font-weight:400}
+.rew-balance-sub{font-size:.74rem;opacity:.7;margin-top:8px;position:relative;z-index:1}
+.rew-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.rew-tabs::-webkit-scrollbar{display:none}
+.rew-tab{padding:6px 14px;border-radius:20px;background:#fff;border:1px solid var(--border);font-size:.74rem;cursor:pointer;font-family:inherit;color:var(--tl);white-space:nowrap}
+.rew-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rew-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rew-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;cursor:pointer;transition:all .2s}
+.rew-card:active{transform:scale(.98)}
+.rew-img{width:100%;aspect-ratio:1.4/1;border-radius:10px;margin-bottom:10px;background:linear-gradient(135deg,#fce8ea,#e8d7f0);display:flex;align-items:center;justify-content:center;color:var(--lav2)}
+.rew-img.green{background:linear-gradient(135deg,#dde9d8,#c8dec6);color:var(--sage2)}
+.rew-img.sky{background:linear-gradient(135deg,#d3e7f0,#a8c8d8);color:var(--sky2)}
+.rew-img.gold{background:linear-gradient(135deg,#fceea8,#e8d168);color:#a08840}
+.rew-cat{font-size:.62rem;color:var(--tl);letter-spacing:.04em;margin-bottom:3px}
+.rew-name{font-size:.82rem;font-weight:500;margin-bottom:6px;line-height:1.4}
+.rew-price{display:flex;align-items:baseline;gap:4px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold2)}
+.rew-price small{font-size:.65rem;font-family:'Noto Sans JP',sans-serif;color:var(--tl);margin-left:2px}

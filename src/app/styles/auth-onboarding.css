@@ -1,0 +1,53 @@
+/* =========================================================================
+   Auth & Onboarding — 出典: docs/reference/design.html
+   §4.1 認証（ログイン/新規登録）、本人確認申請（§4.1）画面のスタイル。
+   - ログイン: .login-screen（ぼかしオーブ背景 + ガラスカード）
+   - オンボーディング共通: .onb-screen / .onb-back / .onb-step / .onb-h / .onb-sub
+   - 役割/種別選択カード: .role-card（※plan §1.3「役割はアカウントで固定分離しない」に留意）
+   - 本人確認カード: .verify-card（.done = 完了状態）
+   汎用入力(.input 等)は forms.css、ボタンは buttons.css。
+   ========================================================================= */
+
+/* --- ログイン --- */
+.login-screen{background:linear-gradient(160deg,#e8dff5 0%,#ddf0e8 50%,#fce8ea 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;text-align:center;height:100%;position:relative}
+.login-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lorb{position:absolute;border-radius:50%;opacity:.4;filter:blur(30px)}
+.lorb1{width:240px;height:240px;background:var(--lav);top:-60px;left:-40px;animation:fl 10s ease-in-out infinite}
+.lorb2{width:180px;height:180px;background:var(--blush);bottom:80px;right:-40px;animation:fl 12s ease-in-out infinite 2s}
+.lorb3{width:140px;height:140px;background:var(--sky);top:40%;left:55%;animation:fl 8s ease-in-out infinite 4s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.login-inner{position:relative;z-index:1;width:100%;max-width:340px}
+.login-logo{margin:0 auto 16px;width:64px;height:64px;display:block}
+.login-brand{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;background:linear-gradient(135deg,var(--lav),var(--blush),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;line-height:1}
+.login-tag{font-family:'Noto Serif JP',serif;font-size:.74rem;letter-spacing:.3em;color:var(--tl);margin-bottom:32px}
+.login-card{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:28px;box-shadow:var(--shadow-lg)}
+.login-h{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:500;color:var(--ink);margin-bottom:6px}
+.login-sub{font-size:.76rem;color:var(--tl);margin-bottom:22px;line-height:1.8}
+.login-divider{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:.7rem;color:var(--ttl)}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:rgba(184,175,214,.2)}
+
+/* --- オンボーディング共通 --- */
+.onb-screen{padding:32px 24px 24px;background:var(--bg);min-height:100%}
+.onb-back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--tl);font-size:.85rem;cursor:pointer;padding:4px 0;margin-bottom:20px;font-family:inherit}
+.onb-back .ic{font-size:1.1em}
+.onb-step{font-size:.66rem;letter-spacing:.25em;color:var(--lav);margin-bottom:6px;font-weight:500}
+.onb-h{font-family:'Noto Serif JP',serif;font-size:1.35rem;font-weight:500;line-height:1.6;margin-bottom:8px}
+.onb-sub{font-size:.8rem;color:var(--tl);line-height:2;margin-bottom:28px}
+
+/* --- 役割/種別選択カード --- */
+.role-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.role-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:18px;cursor:pointer;transition:all .25s;display:flex;gap:14px;align-items:center}
+.role-card.selected,.role-card:hover{border-color:var(--lav);background:rgba(184,175,214,.05)}
+.role-illust{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--lav2)}
+.role-title{font-family:'Noto Serif JP',serif;font-size:.98rem;font-weight:500;margin-bottom:4px}
+.role-desc{font-size:.76rem;color:var(--tl);line-height:1.7}
+
+/* --- 本人確認カード --- */
+.verify-card{background:var(--card);border:2px dashed rgba(184,175,214,.4);border-radius:18px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;text-align:left}
+.verify-card:hover{border-color:var(--lav);background:rgba(184,175,214,.04)}
+.verify-card.done{border-style:solid;border-color:var(--sage);background:rgba(168,196,176,.08)}
+.verify-illust{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2);flex-shrink:0}
+.verify-card.done .verify-illust{background:linear-gradient(135deg,rgba(168,196,176,.25),rgba(158,202,216,.18));color:var(--sage2)}
+.verify-body{flex:1}
+.verify-title{font-family:'Noto Serif JP',serif;font-size:.92rem;margin-bottom:3px}
+.verify-sub{font-size:.74rem;color:var(--tl);line-height:1.7}

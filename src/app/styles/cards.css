@@ -1,0 +1,128 @@
+/* =========================================================================
+   Cards & Category tags — 出典: docs/reference/design.html
+   - 支援者カード: .prov-card（§4.9 おすすめの支援者 = 派生表示）
+   - マッチ/フィードカード: .match-card / .feed-item（ホーム）
+   - 投稿アクション/クイックアクション: .qa
+   - 信頼スコアカード: .score-card / .score-detail
+       ※ MVPでは信頼スコアは「評価から算出する読み取り専用の派生値」(plan §1.3/§11)。
+         見た目は流用可。加点ロジックやゲージ操作は実装しない。
+   - プロフィール実績: .stat-card
+   - 認定/資格: .cert（本人確認バッジ等の表示。証明書発行はMVP対象外 §10）
+   - カテゴリタグの色分け: .cat-* / .prov-tag.*（elder/parent/young/daily(emerg)）
+   ========================================================================= */
+
+/* --- カテゴリの色分け（categories.slug に対応させる） --- */
+.mc-cat{font-size:.64rem;padding:2px 9px;border-radius:10px;letter-spacing:.04em;font-weight:500}
+.cat-elder{background:rgba(184,175,214,.18);color:var(--lav3)}   /* 老老介護 */
+.cat-parent{background:rgba(232,180,184,.18);color:var(--blush2)} /* ひとり親 */
+.cat-young{background:rgba(168,196,176,.18);color:var(--sage2)}  /* ヤングケアラー */
+.cat-emerg{background:rgba(200,184,122,.24);color:var(--gold2)}  /* 緊急/日常支援 */
+
+/* --- クイックアクション（ホーム上部の4分割） --- */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px}
+.qa{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.qa:active{transform:scale(.96)}
+.qa-illust{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;margin:0 auto 6px;color:var(--lav2);font-size:.95rem}
+.qa-label{font-size:.66rem;color:var(--tl)}
+
+/* --- 信頼スコアカード（読み取り専用の派生値表示） --- */
+.score-card{margin:16px 18px;border-radius:22px;background:linear-gradient(135deg,#3a3258 0%,#5e5482 50%,#8273b0 100%);color:#fff;padding:22px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(58,50,88,.25)}
+.score-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(232,180,184,.3),transparent 70%);border-radius:50%}
+.score-card::after{content:'';position:absolute;bottom:-30px;left:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(158,202,216,.2),transparent 70%);border-radius:50%}
+.score-row{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.score-label{font-size:.66rem;letter-spacing:.18em;opacity:.7;margin-bottom:3px;font-weight:500}
+.score-num{font-family:'Cormorant Garamond',serif;font-size:2.7rem;font-weight:300;line-height:1}
+.score-delta{font-size:.7rem;opacity:.85;margin-left:6px;color:#c8e8d4;font-family:'Noto Sans JP',sans-serif}
+.score-right{text-align:right}
+.score-bar{margin-top:16px;height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;position:relative;z-index:1}
+.score-fill{height:100%;width:78%;background:linear-gradient(to right,#c8b87a,#e8b4b8,#9ecad8);border-radius:3px}
+.score-tags{display:flex;gap:6px;margin-top:12px;position:relative;z-index:1;flex-wrap:wrap}
+.score-tag{font-size:.66rem;padding:4px 9px;background:rgba(255,255,255,.15);border-radius:20px;backdrop-filter:blur(10px);display:flex;align-items:center;gap:4px}
+
+/* --- セクション見出し（「もっと見る」付き） --- */
+.sec-block{padding:22px 18px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec-h-title{font-family:'Noto Serif JP',serif;font-size:.96rem;font-weight:500;color:var(--ink)}
+.sec-h-more{font-size:.72rem;color:var(--lav2);cursor:pointer;display:flex;align-items:center;gap:2px}
+
+/* --- マッチカード（ホームのおすすめ） --- */
+.match-list{display:flex;flex-direction:column;gap:9px}
+.match-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;display:flex;gap:11px;align-items:center;cursor:pointer;transition:all .2s}
+.match-card:active{transform:scale(.99);box-shadow:var(--shadow)}
+.mc-body{flex:1;min-width:0}
+.mc-row1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;gap:8px}
+.mc-name{font-size:.9rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-dist{font-size:.7rem;color:var(--tl);display:flex;align-items:center;gap:3px;flex-shrink:0}
+.mc-desc{font-size:.77rem;color:var(--tl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px}
+.mc-meta{display:flex;gap:6px;align-items:center}
+.mc-stars{font-size:.7rem;color:var(--gold2);display:flex;align-items:center;gap:2px}
+
+/* --- アクティビティフィード --- */
+.feed-item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;margin-bottom:9px}
+.feed-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.feed-dot{width:8px;height:8px;border-radius:50%;background:var(--sage2);flex-shrink:0}
+.feed-time{font-size:.7rem;color:var(--ttl);margin-left:auto;flex-shrink:0}
+.feed-text{font-size:.82rem;color:var(--ink);line-height:1.7}
+.feed-text b{color:var(--lav3);font-weight:500}
+.feed-point{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 10px;border-radius:14px;background:rgba(200,184,122,.14);color:var(--gold2);font-size:.7rem;font-weight:500}
+.feed-point.minus{background:rgba(232,180,184,.14);color:var(--blush2)}
+
+/* --- 支援者カード（一覧） --- */
+.prov-screen{padding:14px 0 0}
+.prov-group-h{display:flex;align-items:center;gap:8px;padding:14px 18px 8px;font-size:.7rem;letter-spacing:.1em;color:var(--tl);font-weight:500;text-transform:uppercase}
+.prov-group-h .prov-count{padding:1px 7px;background:rgba(184,175,214,.15);color:var(--lav3);border-radius:10px;font-size:.66rem;font-weight:600;letter-spacing:0}
+.online-dot-h{width:8px;height:8px;border-radius:50%;background:var(--sage2);box-shadow:0 0 0 3px rgba(168,196,176,.25);animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(168,196,176,.25)}50%{box-shadow:0 0 0 5px rgba(168,196,176,.4)}}
+.prov-list{padding:0 18px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.prov-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:all .2s}
+.prov-card:active{transform:scale(.99);box-shadow:var(--shadow)}
+.prov-card.featured{border-color:rgba(184,175,214,.35);background:linear-gradient(135deg,rgba(184,175,214,.04),rgba(158,202,216,.04))}
+.prov-body{flex:1;min-width:0}
+.prov-row1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+.prov-name{font-size:.95rem;font-weight:500;display:flex;align-items:center;gap:6px}
+.prov-name .name-active{font-size:.62rem;color:var(--sage2);background:rgba(168,196,176,.15);padding:1px 7px;border-radius:10px;letter-spacing:.04em;font-weight:500}
+.prov-trust{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--lav3);display:flex;align-items:center;gap:3px;flex-shrink:0}
+.prov-trust small{font-size:.6rem;color:var(--tl);font-family:'Noto Sans JP',sans-serif;letter-spacing:.05em}
+.prov-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.prov-tag{padding:2px 9px;border-radius:10px;font-size:.66rem;background:rgba(184,175,214,.12);color:var(--lav3);font-weight:500}
+.prov-tag.elder{background:rgba(184,175,214,.18);color:var(--lav3)}
+.prov-tag.parent{background:rgba(232,180,184,.18);color:var(--blush2)}
+.prov-tag.young{background:rgba(168,196,176,.18);color:var(--sage2)}
+.prov-tag.skill{background:rgba(158,202,216,.15);color:var(--sky2)}
+.prov-stats{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--tl)}
+.prov-rating{display:flex;align-items:center;gap:3px;color:var(--gold2)}
+.prov-rating small{color:var(--tl)}
+.prov-loc{display:flex;align-items:center;gap:3px}
+.prov-loc .ic{font-size:.85em;color:var(--tl)}
+.prov-time{margin-left:auto;color:var(--ttl);font-size:.7rem}
+
+/* --- プロフィール実績カード --- */
+.stats-row{display:flex;padding:14px 18px;gap:8px}
+.stat-card{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ink);line-height:1}
+.stat-num .pt{font-size:.85rem;color:var(--gold2);margin-left:2px}
+.stat-label{font-size:.62rem;color:var(--tl);letter-spacing:.06em;margin-top:6px}
+
+/* --- スコア内訳（読み取り専用の派生表示） --- */
+.score-detail{margin:0 18px 14px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.sd-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sd-title{font-size:.86rem;font-weight:500}
+.sd-value{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--lav2)}
+.sd-bars{display:flex;flex-direction:column;gap:9px}
+.sd-bar-row{display:grid;grid-template-columns:80px 1fr 36px;align-items:center;gap:10px;font-size:.75rem}
+.sd-bar-lbl{color:var(--tl)}
+.sd-bar-track{height:5px;background:rgba(184,175,214,.15);border-radius:3px;overflow:hidden}
+.sd-bar-fill{height:100%;background:linear-gradient(to right,var(--lav),var(--sky));border-radius:3px}
+.sd-bar-val{color:var(--ink);font-weight:500;text-align:right}
+
+/* --- 認定/資格カード --- */
+.cert-list{padding:0 18px;display:flex;flex-direction:column;gap:8px}
+.cert{display:flex;gap:11px;align-items:center;padding:13px;background:var(--card);border:1px solid var(--border);border-radius:14px;cursor:pointer}
+.cert:active{transform:scale(.99)}
+.cert-illust{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#fceea8,#e8d168);display:flex;align-items:center;justify-content:center;color:#a08840;flex-shrink:0}
+.cert-illust.sky{background:linear-gradient(135deg,#cfe2ec,#9ecad8);color:#3a7090}
+.cert-illust.lav{background:linear-gradient(135deg,#e8d7f0,#c8b0d8);color:#6b4d8c}
+.cert-body{flex:1}
+.cert-title{font-size:.84rem;font-weight:500;margin-bottom:2px}
+.cert-meta{font-size:.7rem;color:var(--tl)}
+.cert-action{font-size:.72rem;color:var(--lav2);display:flex;align-items:center;gap:2px}

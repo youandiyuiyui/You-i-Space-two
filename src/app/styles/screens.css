@@ -1,0 +1,88 @@
+/* =========================================================================
+   Screen-specific styles — 出典: docs/reference/design.html
+   画面固有の見た目（ヘッダー/カード等の共通部品は各コンポーネントCSSを参照）。
+   - ホーム挨拶 / メインヒーロー: .greeting / .main-hero
+   - プロフィール: .profile-hero / .prof-*（§4.2）
+   - 他者プロフィール: .uprof-*（自己紹介・スキル・レビュー §4.6）
+   - コミュニティ: .comm-*（§4.8 X風タイムライン）
+   - 通知: .notif-*
+   - 設定: .set-*（トグルは forms.css）
+   ========================================================================= */
+
+/* --- ホーム挨拶 / メインヒーロー --- */
+.greeting{padding:18px 18px 0}
+.greet-time{font-size:.72rem;color:var(--tl);letter-spacing:.06em;margin-bottom:3px}
+.greet-name{font-family:'Noto Serif JP',serif;font-size:1.15rem;font-weight:500;color:var(--ink)}
+.main-hero{padding:18px 18px 14px;background:linear-gradient(135deg,rgba(184,175,214,.18) 0%,rgba(232,180,184,.14) 50%,rgba(200,184,122,.12) 100%);position:relative;overflow:hidden}
+.main-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(184,175,214,.3),transparent 70%);border-radius:50%}
+.main-hero::after{content:'';position:absolute;bottom:-40px;left:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(158,202,216,.25),transparent 70%);border-radius:50%}
+.main-hero-row{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.main-hero-greet{font-size:.74rem;color:var(--lav3);letter-spacing:.06em;margin-bottom:3px;font-weight:500}
+.main-hero-name{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:500;color:var(--ink);margin-bottom:8px}
+.main-hero-stats{display:flex;gap:12px;margin-top:6px}
+.mh-stat{font-size:.7rem;color:var(--tl);display:flex;align-items:center;gap:4px}
+.mh-stat b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--lav3);line-height:1}
+.mh-stat .ic{color:var(--lav2);font-size:.85rem}
+
+/* --- 自分のプロフィール --- */
+.profile-hero{padding:32px 20px 22px;text-align:center;background:linear-gradient(160deg,#ede8f5,#e0ead8,#fce8ea)}
+.prof-name{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:500;margin-top:12px;margin-bottom:4px}
+.prof-bio{font-size:.78rem;color:var(--tl);margin-bottom:14px}
+.prof-roles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prof-role{padding:4px 12px;border-radius:14px;font-size:.7rem;background:rgba(255,255,255,.6);border:1px solid rgba(184,175,214,.25);color:var(--ink);letter-spacing:.03em}
+
+/* --- 他者プロフィール（自己紹介・スキル・レビュー） --- */
+.uprof-hero{padding:24px 18px;background:linear-gradient(160deg,#ede8f5,#fce8ea);text-align:center}
+.uprof-section{padding:14px 18px;background:var(--card);margin:0 18px 10px;border-radius:14px;border:1px solid var(--border)}
+.uprof-section h4{font-size:.78rem;color:var(--tl);margin-bottom:8px;font-weight:500;letter-spacing:.04em}
+.uprof-section p{font-size:.83rem;line-height:1.9;color:var(--ink)}
+.uprof-skills{display:flex;flex-wrap:wrap;gap:6px}
+.uprof-skill{padding:4px 10px;background:rgba(184,175,214,.12);color:var(--lav3);border-radius:14px;font-size:.72rem}
+.uprof-review{padding:12px 0;border-bottom:1px solid rgba(184,175,214,.1)}
+.uprof-review:last-child{border:none;padding-bottom:0}
+.uprof-review-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.uprof-rev-name{font-size:.78rem;font-weight:500}
+.uprof-rev-stars{color:var(--gold2);font-size:.72rem;display:flex;gap:1px}
+.uprof-rev-text{font-size:.78rem;color:var(--tl);line-height:1.8}
+
+/* --- コミュニティ（X風タイムライン） --- */
+.comm-screen{padding:18px}
+.comm-banner{border-radius:16px;padding:20px;margin-bottom:18px;background:linear-gradient(135deg,rgba(184,175,214,.15),rgba(158,202,216,.15));border:1px solid rgba(184,175,214,.2)}
+.comm-banner-h{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:500;margin-bottom:6px}
+.comm-banner-sub{font-size:.78rem;color:var(--tl);line-height:1.8}
+.comm-post{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
+.comm-post-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cp-meta{flex:1}
+.cp-name{font-size:.86rem;font-weight:500}
+.cp-time{font-size:.7rem;color:var(--ttl)}
+.cp-text{font-size:.83rem;color:var(--ink);line-height:1.8;margin-bottom:10px}
+.cp-actions{display:flex;gap:14px;align-items:center;font-size:.72rem;color:var(--tl)}
+.cp-action{display:flex;align-items:center;gap:4px;cursor:pointer}
+.cp-action:hover{color:var(--lav2)}
+.cp-action.liked{color:#c07880}
+.cp-action.liked .ic{fill:#e8b4b8;stroke:#c07880}
+
+/* --- 通知 --- */
+.notif-list{padding:18px}
+.notif-group-h{font-size:.7rem;letter-spacing:.15em;color:var(--tl);margin:14px 0 10px;font-weight:500;text-transform:uppercase}
+.notif-group-h:first-child{margin-top:0}
+.notif-item{display:flex;gap:12px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.notif-item.unread{background:rgba(184,175,214,.06);border-color:rgba(184,175,214,.25)}
+.notif-illust{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2);flex-shrink:0}
+.notif-illust.gold{background:linear-gradient(135deg,rgba(200,184,122,.25),rgba(252,238,168,.4));color:var(--gold2)}
+.notif-illust.sage{background:linear-gradient(135deg,rgba(168,196,176,.25),rgba(200,232,212,.3));color:var(--sage2)}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:.86rem;font-weight:500;margin-bottom:2px}
+.notif-desc{font-size:.76rem;color:var(--tl);line-height:1.7}
+.notif-time{font-size:.68rem;color:var(--ttl);margin-top:4px}
+
+/* --- 設定 --- */
+.set-screen{padding:18px}
+.set-section-h{font-size:.7rem;letter-spacing:.15em;color:var(--tl);text-transform:uppercase;margin:14px 0 8px;font-weight:500;padding:0 4px}
+.set-section-h:first-child{margin-top:0}
+.set-section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:6px;overflow:hidden}
+.set-item{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid rgba(184,175,214,.1);cursor:pointer}
+.set-item:last-child{border-bottom:none}
+.set-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,rgba(184,175,214,.18),rgba(158,202,216,.18));display:flex;align-items:center;justify-content:center;color:var(--lav2);flex-shrink:0}
+.set-label{flex:1;font-size:.86rem}
+.set-arrow{color:var(--ttl)}

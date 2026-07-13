@@ -1,0 +1,38 @@
+/* =========================================================================
+   Overlays — 出典: docs/reference/design.html
+   - ボトムシート型モーダル: .modal / .modal-sheet（投稿詳細・アクション等）
+   - 認定/資格の詳細表示: .cert-detail
+   - トースト通知: .toast（一時メッセージ）
+   実装メモ: .modal は端末フレーム内 position:absolute。実装では画面全体固定に読み替え。
+   ========================================================================= */
+
+/* --- ボトムシート型モーダル --- */
+.modal{position:absolute;inset:0;background:rgba(40,30,60,.4);display:none;align-items:flex-end;z-index:1000;animation:modalFade .25s ease}
+.modal.show{display:flex}
+@keyframes modalFade{from{background:rgba(40,30,60,0)}}
+.modal-sheet{width:100%;background:#fff;border-radius:24px 24px 0 0;padding:22px 18px 28px;max-height:82%;overflow-y:auto;animation:modalSlide .3s ease}
+@keyframes modalSlide{from{transform:translateY(100%)}}
+.modal-handle{width:40px;height:4px;background:rgba(184,175,214,.4);border-radius:2px;margin:0 auto 14px}
+.modal-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.modal-title{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:500}
+.modal-meta{font-size:.72rem;color:var(--tl)}
+.modal-content{font-size:.85rem;color:var(--ink);line-height:1.9;margin-bottom:16px}
+.modal-tags{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn-primary,.modal-actions .btn-secondary{flex:1;margin:0}
+.modal-close{background:none;border:none;color:var(--tl);cursor:pointer;padding:4px;display:flex;align-items:center}
+
+/* --- 認定/資格の詳細 --- */
+.cert-detail{border-radius:14px;padding:24px 20px;text-align:center;background:linear-gradient(140deg,#fceea8,#e8c87a);color:#5c4520;margin-bottom:16px}
+.cert-detail.sky{background:linear-gradient(140deg,#cfe2ec,#9ecad8);color:#2c4a5c}
+.cert-detail.lav{background:linear-gradient(140deg,#e8d7f0,#c8b0d8);color:#4a3068}
+.cert-detail-illust{width:42px;height:42px;margin:0 auto 10px;color:inherit}
+.cert-detail-name{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:500;margin-bottom:4px}
+.cert-detail-id{font-family:'Cormorant Garamond',serif;font-size:.78rem;letter-spacing:.1em;opacity:.7}
+.cert-info{font-size:.82rem;color:var(--ink);line-height:2;margin-bottom:14px}
+.cert-info div{display:flex;gap:14px;padding:6px 0}
+.cert-info b{color:var(--tl);font-weight:500;min-width:60px;font-size:.75rem;display:inline-flex;align-items:center}
+
+/* --- トースト --- */
+.toast{position:absolute;bottom:90px;left:20px;right:20px;background:rgba(40,42,53,.94);backdrop-filter:blur(20px);color:#fff;padding:11px 18px;border-radius:12px;font-size:.82rem;text-align:center;z-index:300;opacity:0;pointer-events:none;transition:all .3s}
+.toast.show{opacity:1;transform:translateY(-6px)}
